@@ -13,7 +13,7 @@ Each table in your database is represented by a Table object in SQL Yoga. You ca
 To define a table behavior you create a stack using the following naming convention:
 
 ```
-TABLE_NAME + " table behavior"
+[TABLE_NAME] table behavior
 ```
 
 For example, if you have a table named `person` then you would create a stack named `person table behavior`. If you are using Levure then you can simply create a file in the `app/behaviors` folder and add the following to the first line:
@@ -31,13 +31,13 @@ To add a new property to a table object you add getters and setters to the table
 A getter is a function defined using the following naming convention:
 
 ```
-TABLE_NAME + "_get" + PROPERTY_NAME_WITHOUT_SPACES
+[TABLE_NAME]_get[PROPERTY_NAME_WITHOUT_SPACES]
 ```
 
 A setter is a command defined as follows:
 
 ```
-TABLE_NAME + "_set" + PROPERTY_NAME_WITHOUT_SPACES
+[TABLE_NAME]_set[PROPERTY_NAME_WITHOUT_SPACES]
 ```
 
 For example, assume you have a table named `person` with `first_name` and `last_name` columns. When working with a SQL Record object you can get these properties using the following syntax:
@@ -86,8 +86,8 @@ end person_setFullName
 Callbacks can be triggered before or after a record is created, updated, or deleted. A callback is a command using the following naming convention:
 
 ```
-TABLE_NAME + "_before" + "Create|Update|Delete"
-TABLE_NAME + "_after" + "Create|Update|Delete"
+[TABLE_NAME]_before[Create|Update|Delete]
+[TABLE_NAME]_after[Create|Update|Delete]
 ```
 
 For example, assume you have a table named `skill` with a `sequence` column. Each time you create a new skill it should be sequenced at the end of the existing skills. Before creating the record you can determine the correct value for the sequence column using a "before create" callback. Here is an example:
@@ -125,7 +125,7 @@ Validation checks work in the same way that callbacks work. You define a command
 The naming convention for validation checks is the following:
 
 ```
-TABLE_NAME + "_validate"
+[TABLE_NAME]_validate
 ```
 
 Here is an example validation callback:

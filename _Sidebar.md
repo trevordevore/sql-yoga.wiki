@@ -1,4 +1,5 @@
 [SQL Yoga API](SQL-Yoga-API)
+
 [SQL Yoga IDE Plugin API](SQL-Yoga-IDE-API)
 
 [SQL Yoga FAQ](SQL-Yoga-FAQ)

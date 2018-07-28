@@ -686,7 +686,7 @@ dbconn_set "host", "localhost"
 dbconn_set "username", "sa"
 dbconn_set "password", "sa"
 dbconn_set "use ssl", true
-dbconn_set "database name", "my database.vdb"</pre>
+dbconn_set "database name", "my database.vdb"
 ```
 
 <br>
@@ -2623,7 +2623,7 @@ like this (assuming `OR` was the default operator):
 [1]["string"] = cheese pizza
 [1]["operator"] = OR
 [2]["string"] = tacos
-[2]["operator"] = OR</pre>
+[2]["operator"] = OR
 ```
 
 <br>

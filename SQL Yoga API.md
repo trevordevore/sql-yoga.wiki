@@ -157,6 +157,7 @@
 After calling this command no changes you make to the database will be saved until you call `dbconn_commitTransaction`. You can
 cancel any changes you made to the database by calling `dbconn_rollbackTransaction` rather than `dbconn_commitTransaction`.
 
+**Example**:
 ```
 ## Start a transaction in the database.
 dbconn_beginTransaction

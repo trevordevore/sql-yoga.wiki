@@ -148,9 +148,9 @@
 
 | Name | Description |
 |:---- |:----------- |
-| `pParamsA` |  Not implemented. Included for possible future use.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pParamsA` |  Not implemented. Included for possible future use. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -189,9 +189,9 @@ end if
 
 | Name | Description |
 |:---- |:----------- |
-| `pCursor` |  Cursor id.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pCursor` |  Cursor id. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -209,9 +209,9 @@ end if
 
 | Name | Description |
 |:---- |:----------- |
-| `pParamsA` |  Not implemented. Included for possible future use.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pParamsA` |  Not implemented. Included for possible future use. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -224,6 +224,13 @@ end if
 **Summary**: Connects to a database using the Connection Objects connection settings.
 
 **Returns**: Returns empty. Connection id in `it`. Any errors will be thrown: `sqlyoga_connection_err,ERROR`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -248,8 +255,8 @@ if you need to connect before using a SQL Yoga API call that automatically conne
 |:---- |:----------- |
 | `pName` |  The Database Connection name. You will use this name whenever you refer to the connection in the API. |
 | `pAdaptor` |  The adaptor to use to connect to the database that the connection is associated with: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
-| `pType` |  The type of database you are connecting to. Only required for ODBC.
-[pDBKey]: Database Object to associate connection with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pType` |  The type of database you are connecting to. Only required for ODBC. |
+| `pDBKey` |  Database Object to associate connection with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -278,8 +285,8 @@ dbobject_setprop "default connection", "development"
 
 | Name | Description |
 |:---- |:----------- |
-| `pConnName` |  The name of a Connection.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pConnName` |  The name of a Connection. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -297,6 +304,13 @@ one of your other connections as the default connection if one exists.
 **Summary**: Disconnects from a database connection.
 
 **Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -332,9 +346,9 @@ one of your other connections as the default connection if one exists.
 
 | Name | Description |
 |:---- |:----------- |
-| `pSQL` |  SQL query to execute.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pSQL` |  SQL query to execute. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -353,9 +367,9 @@ one of your other connections as the default connection if one exists.
 | Name | Description |
 |:---- |:----------- |
 | `pSQL` |  SQL to execute.  Use placeholders (`:1`, `:2`) for binding. |
-| `pBindingsA` |  Array of values to bind.  Keyed using integers.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pBindingsA` |  Array of values to bind.  Keyed using integers. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -373,8 +387,8 @@ one of your other connections as the default connection if one exists.
 
 | Name | Description |
 |:---- |:----------- |
-| `pConnName` |  The name of a Connection.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pConnName` |  The name of a Connection. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -392,9 +406,9 @@ one of your other connections as the default connection if one exists.
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  The property to get.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProp` |  The property to get. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -445,6 +459,14 @@ one of your other connections as the default connection if one exists.
 
 **Returns**: string
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pBoolean` |  `true` or `false` |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
 <br>
 
 ## <a name="dbconn_getVendor"></a>dbconn_getVendor
@@ -462,9 +484,9 @@ one of your other connections as the default connection if one exists.
 | Name | Description |
 |:---- |:----------- |
 | `pVendor` |  Name of vendor to get property for: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
-| `pProp` |  Property to get.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProp` |  Property to get. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -481,6 +503,13 @@ See dbconn_setVendor for list of properties.
 **Summary**: Returns the last inserted record id for a database.
 
 **Returns**: integer
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -500,9 +529,9 @@ See dbconn_setVendor for list of properties.
 |:---- |:----------- |
 | `pSQL` |  SQL to execute. |
 | `pBindingsA` |  Array of bindings to use with sql. |
-| `pVendorParamsA` |  Array of parameters to use for executing the query. Valentina: location, lock type, direction.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pVendorParamsA` |  Array of parameters to use for executing the query. Valentina: location, lock type, direction. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -529,9 +558,8 @@ when the driver returns an error with 'the database file is locked' or 'some kin
 | `pSQL` |  SQL query to execute. |
 | `pVendorParamsA` |  Array of parameters to use for executing the query. All: report null. Valentina: location, lock type, direction. |
 | `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
-| `@xOutArray` |  Results will be put into this array. If the array already contains numeric keys then the results will be appended.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -566,11 +594,10 @@ theDataA[2]["email"]
 |:---- |:----------- |
 | `pSQL` |  SQL query to execute. |
 | `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
-| `@xOutData` |  Upon completion the data returned will be in this parameter.
-[pColDel]: Character to delimit columns in the returned text. Default is the default value for `revDataFromQuery` (tab character).
-[pRowDel]: Character to delimit rows in the returned text. Default is the default value for `revDataFromQuery` (return character).
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pColDel` |  Character to delimit columns in the returned text. Default is the default value for `revDataFromQuery` (tab character). |
+| `pRowDel` |  Character to delimit rows in the returned text. Default is the default value for `revDataFromQuery` (return character). |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -588,9 +615,9 @@ theDataA[2]["email"]
 
 | Name | Description |
 |:---- |:----------- |
-| `pParamsA` |  Not implemented. Included for possible future use.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pParamsA` |  Not implemented. Included for possible future use. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -609,9 +636,9 @@ theDataA[2]["email"]
 | Name | Description |
 |:---- |:----------- |
 | `pProp` |  The property of the Connection to set. |
-| `pValue` |  The value to set the property to.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pValue` |  The value to set the property to. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -670,9 +697,9 @@ dbconn_set "database name", "my database.vdb"</pre>
 |:---- |:----------- |
 | `pVendor` |  Name of vendor to set property for: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
 | `pProp` |  Property to set. |
-| `pValue` |  Value to set property to.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pValue` |  Value to set property to. |
+| `pConnName` |  The name of a Database Connection. The default is the `default connection` for the Database Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -724,8 +751,8 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 | Name | Description |
 |:---- |:----------- |
-| `pArray` |  The array containing the Database Object.
-[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pArray` |  The array containing the Database Object. |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -747,8 +774,8 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 | Name | Description |
 |:---- |:----------- |
-| `pFile` |  The path to the file the Database Object is stored in.
-[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pFile` |  The path to the file the Database Object is stored in. |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -770,8 +797,8 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 | Name | Description |
 |:---- |:----------- |
-| `pObjectID` |  The id of the LiveCode object that the Database Object was stored in.
-[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pObjectID` |  The id of the LiveCode object that the Database Object was stored in. |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -788,6 +815,12 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 **Summary**: Creates a new Database Object.
 
 **Returns**: Error messsage
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object to create. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -809,8 +842,7 @@ Calling this command will create a new Database Object.
 
 | Name | Description |
 |:---- |:----------- |
-| `pConnectionA` |  The name of the Connection Object or a Connection Object reference array.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pConnectionA is a name and not a reference array. |
+| `pConnectionA` |  The name of the Connection Object or a Connection Object reference array. |
 
 <br>
 
@@ -823,6 +855,12 @@ Calling this command will create a new Database Object.
 **Summary**: Deletes a Database Object.
 
 **Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object to delete. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -840,8 +878,8 @@ Calling this command will create a new Database Object.
 
 | Name | Description |
 |:---- |:----------- |
-| `pTemplateA` |  The name of the SQL Query Template Object or a SQL Query Template Object reference array.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTemplateA is a name and not a reference array. |
+| `pTemplateA` |  The name of the SQL Query Template Object or a SQL Query Template Object reference array. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTemplateA is a name and not a reference array. |
 
 <br>
 
@@ -854,6 +892,12 @@ Calling this command will create a new Database Object.
 **Summary**: Checks as to whether or not a Database Object exists.
 
 **Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object to create. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -871,8 +915,8 @@ Calling this command will create a new Database Object.
 
 | Name | Description |
 |:---- |:----------- |
-| `pProperty` |  Property to get.
-[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProperty` |  Property to get. |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -895,6 +939,12 @@ Calling this command will create a new Database Object.
 **Summary**: Returns the internal array used to represent a Database Object.
 
 **Returns**: Array
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -924,8 +974,8 @@ Calling this command will create a new Database Object.
 
 | Name | Description |
 |:---- |:----------- |
-| `pConnectionName` |  The name of the Connection Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pConnectionName` |  The name of the Connection Object. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -962,8 +1012,8 @@ Calling this command will create a new Database Object.
 | Name | Description |
 |:---- |:----------- |
 | `pDbA` |  The configuration array. |
-| `pRootFolder` |  Folder used to resolve relative filenames in pDbA.
-[pDBKey]: Key to assign to the new database object. |
+| `pRootFolder` |  Folder used to resolve relative filenames in pDbA. |
+| `pDBKey` |  Key to assign to the new database object. |
 
 **Description**:
 
@@ -1028,6 +1078,12 @@ schema:
 
 **Returns**: Error message
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  The Database object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
 **Description**:
 
 Call this handler when you change your database schema and need to tell SQL Yoga about the change.
@@ -1044,6 +1100,12 @@ You should call dbobject_save after calling this handler so that the updated sch
 **Summary**: Saves a Database Object to a LiveCode object or a file depending on what you have configured.
 
 **Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1070,8 +1132,8 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 | Name | Description |
 |:---- |:----------- |
 | `pProperty` |  Property to get. |
-| `pValue` |  Value to set property to.
-[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pValue` |  Value to set property to. |
+| `pDBKey` |  Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1097,8 +1159,8 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  Property to retrieve.
-[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProp` |  Property to retrieve. |
+| `pDBKey` |  Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1174,6 +1236,12 @@ DEPRECATED
 
 **Returns**: empty
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
 **Description**:
 
 When SQL Yoga connects to a database it checks to see if the internal database
@@ -1196,8 +1264,8 @@ schema in order to have SQL Yoga regenerate it the next time a connection is mad
 
 | Name | Description |
 |:---- |:----------- |
-| `pTable` |  The name of the table
-[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTable` |  The name of the table |
+| `pDBKey` |  Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -1215,8 +1283,8 @@ schema in order to have SQL Yoga regenerate it the next time a connection is mad
 
 | Name | Description |
 |:---- |:----------- |
-| `pTable` |  The name of the table
-[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTable` |  The name of the table |
+| `pDBKey` |  Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -1258,7 +1326,6 @@ need to add a hard coded search condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array. |
 | `pScope` |  The name of the Scope object to add to the query. |
 | `pParamsDotDotDot` |  Pass in additional parameters for use with any binding entries in the scopes conditions. You can pass in strings or a numerically indexed array. |
 
@@ -1292,12 +1359,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Returns**: Error message
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-
 <br>
 
 ## <a name="sqlquery_convertToArray"></a>sqlquery_convertToArray
@@ -1315,7 +1376,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array. |
-| `@xOutArray` |  Upon completion holds a numerically indexed array. The keys are column names and values are column values. If xOutArray already contains numerical indexes then this command will add the returned records to the end. |
 
 <br>
 
@@ -1328,13 +1388,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 **Summary**: Converts a SQL Object's open database cursor into records.
 
 **Returns**: Error message.
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array.
-xOutRecordsA" Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
 
 **Description**:
 
@@ -1402,9 +1455,9 @@ put the result into theError
 
 | Name | Description |
 |:---- |:----------- |
-| `pTemplateOrTableName` |  The name of a SQL Query Template or table in your database.
-[pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTemplateOrTableName` |  The name of a SQL Query Template or table in your database. |
+| `pConnName` |  Name of the connection to attach the SQL Record to. Default is the default connection for the database object. |
+| `pDBKey` |  The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1428,7 +1481,6 @@ the SQL Query Object API to get and set properties.
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array. |
-| `@xOutArrayA` |  Upon completion this will hold row values. The keys are column names and values are column values. |
 
 <br>
 
@@ -1464,7 +1516,6 @@ the SQL Query Object API to get and set properties.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 | `pProp` |  The property to get. |
 
 **Description**:
@@ -1603,12 +1654,6 @@ the SQL Query Object API to get and set properties.
 
 **Returns**: <br>**it**: Cursor id<br>**the result**: Error string
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-
 **Description**:
 
 Use this command to open a database cursor after setting the appropriate properties of
@@ -1631,7 +1676,6 @@ a SQL Query Object. After opening a cursor you can interact with the cursor usin
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject(). |
-| `@xOutArray` |  Upon completion holds a numerically indexed array. The keys are column names and values are column values. If `xOutArray` already contains numerical indexes then this command will add the returned records to the end. |
 
 **Description**:
 
@@ -1666,7 +1710,6 @@ theDataA[2]["email"]
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-| `@xOutData` |  Upon completion the data returned will be in this parameter. |
 
 **Description**:
 
@@ -1689,7 +1732,6 @@ The 'column delimter' and 'row delimiter' properties of the SQL Query Object wil
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-| `@xOutRecordsA` |  Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
 
 **Description**:
 
@@ -1725,7 +1767,6 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 | `pProp` |  The property to set. |
 | `pValue` |  The value to set the property to. |
 
@@ -1769,7 +1810,6 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array. |
 | `pString` |  A string representing the terms a user wants to search for. |
 | `pConditions` |  A string representing the SQL WHERE clause. :1 appears where you want to insert search terms. You do no need to wrap :1 in single quotes as this function always assumes you are searching for a string and wraps the strings in single quotes for you. |
 | `pDefaultOperator` |  Default boolean operator to use between words that do not explicity state one. Options are `AND` (default) or `OR`. |
@@ -1881,8 +1921,8 @@ put the result into theError
 
 | Name | Description |
 |:---- |:----------- |
-| `pName` |  The name of the SQL Query Template.
-[pDBKey]: Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pName` |  The name of the SQL Query Template. |
+| `pDBKey` |  Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1900,6 +1940,12 @@ A SQL Query Template allows you to preconfigure settings that can be used to cre
 
 **Returns**: empty
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
 <br>
 
 ## <a name="sqlquerytmpl_get"></a>sqlquerytmpl_get
@@ -1916,8 +1962,8 @@ A SQL Query Template allows you to preconfigure settings that can be used to cre
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  Property to get value for.
-[pDBKey]: |
+| `pProp` |  Property to get value for. |
+| `pDBKey` |   |
 
 **Description**:
 
@@ -2019,7 +2065,6 @@ a particular column.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  SQL Records object/array of SQL Record objects (numerically indexed). |
 | `pRefreshRecords` |  Pass in `false` if you do not want to refresh the records with data from the database after you create them. |
 
 **Description**:
@@ -2055,9 +2100,9 @@ will not be included in the CREATE statement.
 
 | Name | Description |
 |:---- |:----------- |
-| `pTable` |  Name of the table to create the Record array for.
-[pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTable` |  Name of the table to create the Record array for. |
+| `pConnName` |  Name of the connection to attach the SQL Record to. Default is the default connection for the database object. |
+| `pDBKey` |  The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -2076,12 +2121,6 @@ update values in this array as there are special keys in the array that get upda
 **Summary**: Deletes records in a database using the Record array(s) passed in.
 
 **Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecordsA` |  Records array/array of Record arrays (numerically indexed) that has the primary key column for each record filled in. |
 
 **Description**:
 
@@ -2119,7 +2158,6 @@ Other keys will have been removed since the data no longer exists in the databas
 |:---- |:----------- |
 | `pRecordA` |  Can be the name of a table or a SQL Record object. Pass in an object if you want to specify the connection and/or database to use. Otherwise default database and default database connection are assumed. |
 | `pParamsA` |  Pass a string to search on the primary key field for the table. If primary key is composed of more than one field then pass in `name:value,name:value` pairs. Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned. |
-| `@xRecordsA` |  [out] Contains the found record(s). |
 
 **Description**:
 
@@ -2201,7 +2239,6 @@ end lessons_getShortDescription
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  Record array that you want to get the property for. |
 | `pTable` |  The table whose related records should be retrieved. |
 
 **Description**:
@@ -2222,13 +2259,6 @@ to retrieve related records for many records at once.
 **Summary**: Links two records represented by xRecord1A and xRecord2A together in the database.
 
 **Returns**: Error message
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecord1A` |  The primary Record array. |
-| `@xRecord2A` |  The Record array that should be linked to xRecord1A. |
 
 **Description**:
 
@@ -2262,7 +2292,6 @@ sqlrecord_link theLessonA, theStepA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordA` |  SQL Record object that you want to set the property for. |
 | `pProp` |  The property to set. |
 | `pValue` |  The value to set the property to. |
 | `pPassThru` |  Set to true if SQL Yoga should not quote and escape the value you set. This is useful when setting the value of an expression or a value like CURRENT_TIMESTAMP. Default is false. |
@@ -2304,13 +2333,6 @@ end lessons_setSearchTerms
 
 **Returns**: Error message
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecord1A` |  The primary Record array. |
-| `@xRecord2A` |  The Record array that should be unlinked from xRecord1A. |
-
 **Description**:
 
 This handler will unlink two records from each other if you have defined a relationship between
@@ -2343,7 +2365,6 @@ sqlrecord_unlink theLessonA, theStepA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  SQL Record object/array of SQL Record objects (numerically indexed) that has the primary key column for each record filled in along with any columns whose values you want to set. |
 | `pRefreshRecords` |  Pass in true to refresh the record objects with new data. |
 
 **Description**:
@@ -2376,7 +2397,6 @@ broadcasts will be sent to callbacks during this operation.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xArrayA` |  The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added. |
 | `pKey` |  Key of xArrayA to store key/values in. |
 | `pKeyValue` |  Key/Value pairs in the format key:value. Each key value passed in will be added to the new key of pArray. |
 
@@ -2423,7 +2443,6 @@ put sqlyoga_array("id:1", "label:My Record") into tDataA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xArrayA` |  The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added. |
 | `pValue` |  Variable to add to array. |
 
 **Description**:
@@ -2597,9 +2616,9 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 | Name | Description |
 |:---- |:----------- |
-| `pName` |  The name of the Table Object to create.
-[pType]: "table" or "alias". Default is "table".
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pName` |  The name of the Table Object to create. |
+| `pType` |  "table" or "alias". Default is "table". |
+| `pDBKey` |  Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -2638,6 +2657,12 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 **Returns**: Error message
 
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
 <br>
 
 ## <a name="tableobj_get"></a>tableobj_get
@@ -2655,8 +2680,8 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 | Name | Description |
 |:---- |:----------- |
 | `pTableA` |  Name of the table to get a property for. |
-| `pProp` |  The property to get.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProp` |  The property to get. |
+| `pDBKey` |  Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -2690,8 +2715,7 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 | Name | Description |
 |:---- |:----------- |
 | `pTableA` |  Table name or Table Reference array. |
-| `pScopeName` |  Name of scope.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTableA is a name and not a reference array. |
+| `pScopeName` |  Name of scope. |
 
 <br>
 
@@ -2711,8 +2735,8 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 |:---- |:----------- |
 | `pTableA` |  Name of the table to get a property for. |
 | `pProp` |  The property to get. |
-| `pValue` |  The value.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pValue` |  The value. |
+| `pDBKey` |  Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -2738,8 +2762,7 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  The property to get.
-[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pProp` |  The property to get. |
 
 **Description**:
 
@@ -2764,8 +2787,8 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `pIndexOrName` |  The index of the relationship to retrieve. Alternatively you can pass in a name if you specified a name when creating the relationship.
-[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pIndexOrName` |  The index of the relationship to retrieve. Alternatively you can pass in a name if you specified a name when creating the relationship. |
+| `pDBKey` |  Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2783,8 +2806,8 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `pTableName` |  Name of the table to get the reference array for.
-[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTableName` |  Name of the table to get the reference array for. |
+| `pDBKey` |  Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2802,8 +2825,8 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `pTableName` |  Name of the table to get the reference array for.
-[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pTableName` |  Name of the table to get the reference array for. |
+| `pDBKey` |  Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2816,6 +2839,13 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 **Summary**: Creates a Relationship Object.
 
 **Returns**: <br>**it**: Relationship Reference array<br>**the result**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pName` |  A name for the relationship. |
+| `pDBKey` |  Database Object to associate relationship with. |
 
 **Description**:
 
@@ -2839,8 +2869,7 @@ are unique.
 
 | Name | Description |
 |:---- |:----------- |
-| `pRelationA` |  Relationship Reference array or relationship name.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
+| `pRelationA` |  Relationship Reference array or relationship name. |
 
 <br>
 
@@ -2859,8 +2888,8 @@ are unique.
 | Name | Description |
 |:---- |:----------- |
 | `pRelationA` |  Relationship name. |
-| `pProp` |  Property to retrieve.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
+| `pProp` |  Property to retrieve. |
+| `pDBKey` |  Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
 
 **Description**:
 
@@ -2902,8 +2931,8 @@ are unique.
 |:---- |:----------- |
 | `pRelationA` |  Relationship Reference array or relationship name. |
 | `pProp` |  Property to retrieve. |
-| `pValue` |  Value to set property to.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
+| `pValue` |  Value to set property to. |
+| `pDBKey` |  Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
 
 **Description**:
 
@@ -2938,8 +2967,8 @@ are unique.
 | Name | Description |
 |:---- |:----------- |
 | `pTableA` |  The name of the table to attach the scope to. |
-| `pName` |  The name of the scope.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pName` |  The name of the scope. |
+| `pDBKey` |  Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 

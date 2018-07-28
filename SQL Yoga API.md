@@ -46,84 +46,88 @@
 - [dbobject_set](#dbobject_set)
 - [dbschema_get](#dbschema_get)
 >
+- [dbschema_migrateToVersion](#dbschema_migrateToVersion)
+- [dbschema_processMigrationArray](#dbschema_processMigrationArray)
+- [dbschema_processMigrationFile](#dbschema_processMigrationFile)
 - [dbschema_reset](#dbschema_reset)
 - [dbschema_tableExists](#dbschema_tableExists)
+>
 - [dbschema_tableGet](#dbschema_tableGet)
 - [sqlquery_addCondition](#sqlquery_addCondition)
 - [sqlquery_addScope](#sqlquery_addScope)
->
 - [sqlquery_close](#sqlquery_close)
 - [sqlquery_convertToArray](#sqlquery_convertToArray)
+>
 - [sqlquery_convertToRecords](#sqlquery_convertToRecords)
 - [sqlquery_create](#sqlquery_create)
 - [sqlquery_createObject](#sqlquery_createObject)
->
 - [sqlquery_currentRowToArray](#sqlquery_currentRowToArray)
 - [sqlquery_delete](#sqlquery_delete)
+>
 - [sqlquery_get](#sqlquery_get)
 - [sqlquery_moveToFirstRecord](#sqlquery_moveToFirstRecord)
 - [sqlquery_moveToLastRecord](#sqlquery_moveToLastRecord)
->
 - [sqlquery_moveToNextRecord](#sqlquery_moveToNextRecord)
 - [sqlquery_moveToPreviousRecord](#sqlquery_moveToPreviousRecord)
+>
 - [sqlquery_moveToRecord](#sqlquery_moveToRecord)
 - [sqlquery_retrieve](#sqlquery_retrieve)
 - [sqlquery_retrieveAsArray](#sqlquery_retrieveAsArray)
->
 - [sqlquery_retrieveAsData](#sqlquery_retrieveAsData)
 - [sqlquery_retrieveAsRecords](#sqlquery_retrieveAsRecords)
+>
 - [sqlquery_set](#sqlquery_set)
 - [sqlquery_setConditionsFromUserSearchString](#sqlquery_setConditionsFromUserSearchString)
 - [sqlquery_update](#sqlquery_update)
->
 - [sqlquerytmpl_createObject](#sqlquerytmpl_createObject)
 - [sqlquerytmpl_deleteObject](#sqlquerytmpl_deleteObject)
+>
 - [sqlquerytmpl_get](#sqlquerytmpl_get)
 - [sqlquerytmpl_set](#sqlquerytmpl_set)
 - [sqlrecord_columnPassesThru](#sqlrecord_columnPassesThru)
->
 - [sqlrecord_create](#sqlrecord_create)
 - [sqlrecord_createObject](#sqlrecord_createObject)
+>
 - [sqlrecord_delete](#sqlrecord_delete)
 - [sqlrecord_find](#sqlrecord_find)
 - [sqlrecord_get](#sqlrecord_get)
->
 - [sqlrecord_getRelated](#sqlrecord_getRelated)
 - [sqlrecord_link](#sqlrecord_link)
+>
 - [sqlrecord_set](#sqlrecord_set)
 - [sqlrecord_unlink](#sqlrecord_unlink)
 - [sqlrecord_update](#sqlrecord_update)
->
 - [sqlyoga_addToArray](#sqlyoga_addToArray)
+- [sqlyoga_array](#sqlyoga_array)
+>
 - [sqlyoga_arrayPush](#sqlyoga_arrayPush)
 - [sqlyoga_escapeString](#sqlyoga_escapeString)
 - [sqlyoga_getDatabases](#sqlyoga_getDatabases)
 - [sqlyoga_getDefaultDatabase](#sqlyoga_getDefaultDatabase)
+- [sqlyoga_lastInsertIDQuery](#sqlyoga_lastInsertIDQuery)
 >
 - [sqlyoga_setDefaultDatabase](#sqlyoga_setDefaultDatabase)
 - [sqlyoga_splitUserSearchString](#sqlyoga_splitUserSearchString)
 - [sqlyoga_version](#sqlyoga_version)
-- [sqlyogadev_createSchemaMigration](#sqlyogadev_createSchemaMigration)
 - [tableobj_createObject](#tableobj_createObject)
->
 - [tableobj_deleteObject](#tableobj_deleteObject)
+>
 - [tableobj_get](#tableobj_get)
 - [tableobj_getScope](#tableobj_getScope)
 - [tableobj_set](#tableobj_set)
 - [tableobjects_get](#tableobjects_get)
->
 - [tableobjects_getRelationship](#tableobjects_getRelationship)
+>
 - [tableobjects_getTable](#tableobjects_getTable)
 - [tableobjects_tableExists](#tableobjects_tableExists)
 - [tblrelation_createObject](#tblrelation_createObject)
 - [tblrelation_deleteObject](#tblrelation_deleteObject)
->
 - [tblrelation_get](#tblrelation_get)
+>
 - [tblrelation_set](#tblrelation_set)
 - [tblscope_createObject](#tblscope_createObject)
 - [tblscope_deleteObject](#tblscope_deleteObject)
 - [tblscope_get](#tblscope_get)
->
 - [tblscope_set](#tblscope_set)
 
 <br>
@@ -735,17 +739,20 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 **Syntax**: `dbobject_createFromArray <pArray>,<pDBKey>`
 
-**Summary**: * \brief Creates a Database Object from database object array that you retrieved using dbobject_getArray().
-*
-* \param pArray The array containing the Database Object.
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \return Error message
-*
-* \package Database
-*
-* \seealso dbobject_getArray()
+**Summary**: [Deprecated] Creates a Database Object from database object array that you retrieved using `dbobject_getArray()`.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pArray` |  The array containing the Database Object.
+[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+This handler has been deprecated and has been replaced with YAML configuration files.
 
 <br>
 
@@ -755,17 +762,20 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 **Syntax**: `dbobject_createFromFile <pFile>,<pDBKey>`
 
-**Summary**: * \brief Creates a Database Object from a file where you have previously stored a Database Object using dbobject_save.
-*
-* \param pFile The path to the file the Database Object is stored in.
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return Error message
-*
-* \seealso dbobject_save
+**Summary**: [Deprecated] Creates a Database Object from a file where you have previously stored a Database Object using `dbobject_save`.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pFile` |  The path to the file the Database Object is stored in.
+[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+This handler has been deprecated and has been replaced with YAML configuration files.
 
 <br>
 
@@ -775,17 +785,20 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 **Syntax**: `dbobject_createFromObject <pObjectID>`
 
-**Summary**: * \brief Creates a Database Object from an object that you have previously stored a Database Object in using dbobject_save.
-*
-* \param pObjectID The id of the LiveCode object that the Database Object was stored in.
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return Error message
-*
-* \seealso dbobject_save
+**Summary**: [Deprecated] Creates a Database Object from an object that you have previously stored a Database Object in using dbobject_save.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pObjectID` |  The id of the LiveCode object that the Database Object was stored in.
+[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+This handler has been deprecated and has been replaced with YAML configuration files.
 
 <br>
 
@@ -1144,6 +1157,61 @@ schema:
 | -------- |:----------- |
 | `tables` | Returns a return delimited list of tables in SQL Yoga's internal representation of the database schema. |
 | `tables array` | Returns the array used to SQL Yoga's internal representation of the database schema. |
+
+<br>
+
+## <a name="dbschema_migrateToVersion"></a>dbschema_migrateToVersion
+
+**Type**: command
+
+**Syntax**: `dbschema_migrateToVersion <pVersion>,<pConnectionA>,<pDBKey>`
+
+**Summary**: Updates the physical database schema to the schema version specified.
+
+**Returns**: Error messages
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pVersion` |  The version to upgrade the database schema to. |
+
+**Description**:
+
+DEPRECATED
+
+<br>
+
+## <a name="dbschema_processMigrationArray"></a>dbschema_processMigrationArray
+
+**Type**: command
+
+**Syntax**: `dbschema_processMigrationArray <pMigrationVersion>,<pMigrationA>,<pConnectionA>,<pDBKey>`
+
+**Summary**: 
+
+<br>
+
+## <a name="dbschema_processMigrationFile"></a>dbschema_processMigrationFile
+
+**Type**: command
+
+**Syntax**: `dbschema_processMigrationFile <pMigrationVersion>,<pStackFilename>,<pConnectionA>,<pDBKey>`
+
+**Summary**: Dispatches `RunMigration` to a stack file.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pMigrationVersion` |   |
+| `pStackFilename` |   |
+| `pConnectionA` |   |
+| `pDBKey` |   |
+
+**Description**:
+
+
 
 <br>
 
@@ -2356,20 +2424,43 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_addToArray <xArrayA>,<pKey>,<pKeyValue>`
 
-**Summary**: * \brief Converts any number of key:value pairs into an array that is added to as a new element to another array.
-*
-* \param @xArrayA The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added.
-* \param pKey Key of xArrayA to store key/values in.
-* \param pKeyValue Key/Value pairs in the format key:value. Each key value passed in will be added to the new key of pArray.
-*
-* <pre>put empty into theFieldsA
-* sqlyoga_addToArray theFieldsA, "name:id", "type:sequence"
-* </pre>
-*
-* \package Array Utilities
-*
-* \return empty
+**Summary**: Converts any number of key:value pairs into an array that is added to as a new element to another array.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pKey` |  Key of xArrayA to store key/values in. |
+| `pKeyValue` |  Key/Value pairs in the format key:value. Each key value passed in will be added to the new key of pArray. |
+
+**Description**:
+
+```
+put empty into tFieldsA
+sqlyoga_addToArray tFieldsA, "name:id", "type:sequence"
+```
+
+<br>
+
+## <a name="sqlyoga_array"></a>sqlyoga_array
+
+**Type**: function
+
+**Syntax**: `sqlyoga_array()`
+
+**Summary**: Converts the parameters to an array.
+
+**Returns**: Array
+
+**Description**:
+
+Each parameter is a key:value pair.
+
+```
+put sqlyoga_array("id:1", "label:My Record") into tDataA
+```
 
 <br>
 
@@ -2379,19 +2470,19 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_arrayPush <xArrayA>,<pValue>`
 
-**Summary**: * \brief Adds a new element onto the end of an array.
-*
-* \param @xArrayA The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added.
-* \param pValue Variable to add to array.
-*
-* <pre>put "a value" into theFieldsA[1]
-* sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2]
-* </pre>
-*
-* \package Array Utilities
-*
-* \return empty
+**Summary**: Adds a new element onto the end of an array.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pValue` |  Variable to add to array.
+
+```
+put "a value" into theFieldsA[1]
+sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2] |
 
 <br>
 
@@ -2401,15 +2492,16 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_escapeString(<pDbType>,<pString>)`
 
-**Summary**: * \brief Escapses a string using the appropriate characters for the specified database type.
-*
-* \param pDbType The type of database to escape for (mysql, postgresql, sqlite, valentina, sql server)
-* \param pString The string to escape.
-*
-* \package Database Utilities
-*
-* \return Escaped string
+**Summary**: Escapses a string using the appropriate characters for the specified database type.
 
+**Returns**: Escape string
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDbType` |  The type of database to escape for (mysql, postgresql, sqlite, valentina, sql server) |
+| `pString` |  The string to escape. |
 
 <br>
 
@@ -2419,12 +2511,9 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_getDatabases()`
 
-**Summary**: * \brief Returns a return delimited list of all Database object names.
-*
-* \package
-*
-* \return empty
+**Summary**: Returns a return delimited list of all Database object names.
 
+**Returns**: Line delimited list of database keys
 
 <br>
 
@@ -2434,12 +2523,21 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_getDefaultDatabase()`
 
-**Summary**: * \brief Returns the name of the Database object used by default in SQL Yoga API calls.
-*
-* \package
-*
-* \return string
+**Summary**: Returns the name of the Database object used by default in SQL Yoga API calls.
 
+**Returns**: Name of default database key.
+
+<br>
+
+## <a name="sqlyoga_lastInsertIDQuery"></a>sqlyoga_lastInsertIDQuery
+
+**Type**: function
+
+**Syntax**: `sqlyoga_lastInsertIDQuery(<pDbType>,<pConnectionA>)`
+
+**Summary**: Returns the query used to retrieve the id of the last record that was inserted into the database.
+
+**Returns**: SQL query
 
 <br>
 
@@ -2449,17 +2547,20 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_setDefaultDatabase <pDBKey>`
 
-**Summary**: * \brief Sets the default Database object to use with the SQL Yoga API calls.
-*
-* \param pDBKey The name of the Database object to set as the default.
-*
-* By default the SQL Yoga API calls assume you are acting on the Database object named "default". \
-      * You can use this command to specify a different Database object name to use as the default.
-*
-* \package
-*
-* \return empty
+**Summary**: Sets the default Database object to use with the SQL Yoga API calls.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pDBKey` |  The name of the Database object to set as the default. |
+
+**Description**:
+
+By default the SQL Yoga API calls assume you are acting on the Database object named "default".
+You can use this command to specify a different Database object name to use as the default.
 
 <br>
 
@@ -2469,41 +2570,51 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_splitUserSearchString(<pString>,<pDefaultOperator>)`
 
-**Summary**: * \brief Parses a search string and converts it into an array of it's component parts.
-*
-* \param pString A string representing the terms a user wants to search for.
-* \param pDefaultOperator Default boolean operator to use between words that do not \
-      * explicity state one. Valid values are "AND" or "OR". Default value is "AND".
-*
-* Search interfaces often allow a user to enter a search string for querying the database. \
-      * A string entered by the user as
-* <pre>tacos pizza</pre>
-* might look like this in a WHERE clause:
-* <pre>field = 'tacos' AND field='pizza'</pre>
-* or
-* <pre>field='tacos' OR field='pizza'</pre>
-* A search string such as
-* <pre>"cheese pizza" tacos</pre>
-* might look like this in a WHERE clause:
-* <pre>field = 'cheese pizza' OR field='tacos'</pre>
-*
-* This function splits up the string into it's component parts and stores them in a numerically \
-      * indexed array. This array can be used to generate conditions for a SQL Query object. \
-      * For example, it can be passed as a parameter to sqlquery_addScope.
-* The string
-* <pre>"cheese pizza" tacos</pre>
-* would be parsed and converted to an array that looks like this (assuming OR was the default operator):
-* <pre>[1]["string"] = cheese pizza
-* [1]["operator"] = OR
-* [2]["string"] = tacos
-* [2]["operator"] = OR</pre>
-*
-* \package Database Utilities
-*
-* \return Numerically indexed array. Each index has two keys: <b>operator</b> and <b>string</b>.
-*
-* \seealso sqlquery_setConditionsFromUserSearchString
+**Summary**: Parses a search string and converts it into an array of it's component parts.
 
+**Returns**: Numerically indexed array. Each index has two keys: `operator` and `string`.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pString` |  A string representing the terms a user wants to search for. |
+| `pDefaultOperator` |  Default boolean operator to use between words that do not explicity state one. Valid values are `AND` or `OR`. Default value is `AND`. |
+
+**Description**:
+
+Search interfaces often allow a user to enter a search string for querying the database.
+A string entered by the user as`tacos pizza` might look like this in a `WHERE` clause:
+
+```
+field = 'tacos' AND field='pizza'
+```
+
+or
+
+```
+field='tacos' OR field='pizza'
+```
+
+A search string such as `"cheese pizza" tacos` might look like this in a `WHERE` clause:
+
+```
+field = 'cheese pizza' OR field='tacos'
+```
+
+This function splits up the string into it's component parts and stores them in a numerically
+indexed array. This array can be used to generate conditions for a SQL Query object.
+For example, it can be passed as a parameter to `sqlquery_addScope`.
+
+The string `"cheese pizza" tacos` would be parsed and converted to an array that looks
+like this (assuming `OR` was the default operator):
+
+```
+[1]["string"] = cheese pizza
+[1]["operator"] = OR
+[2]["string"] = tacos
+[2]["operator"] = OR</pre>
+```
 
 <br>
 
@@ -2513,24 +2624,13 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlyoga_version()`
 
-**Summary**: * \brief Returns the version of the SQLite library.
-*
-* Returns a string in a format similar to "1.0.0 build 1".
-*
-* \package
-*
-* \return String
+**Summary**: Returns the version of the SQLite library.
 
+**Returns**: String
 
-<br>
+**Description**:
 
-## <a name="sqlyogadev_createSchemaMigration"></a>sqlyogadev_createSchemaMigration
-
-**Type**: command
-
-**Syntax**: `sqlyogadev_createSchemaMigration <pName>,<pDBKey>`
-
-**Summary**: 
+Returns a string in a format similar to "1.0.0 build 1".
 
 <br>
 

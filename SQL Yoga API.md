@@ -2423,12 +2423,14 @@ put sqlyoga_array("id:1", "label:My Record") into tDataA
 | Name | Description |
 |:---- |:----------- |
 | `@xArrayA` |  The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added. |
-| `pValue` |  Variable to add to array.
+| `pValue` |  Variable to add to array. |
+
+**Description**:
 
 ```
 put "a value" into theFieldsA[1]
 sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2]
-``` |
+```
 
 <br>
 

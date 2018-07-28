@@ -1104,8 +1104,6 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 **Description**:
 
-### Properties
-
 | Property | Description |
 | -------- |:----------- |
 | `tables` | Returns a return delimited list of tables in SQL Yoga's internal representation of the database schema. |
@@ -1178,6 +1176,12 @@ DEPRECATED
 
 **Returns**: empty
 
+**Description**:
+
+When SQL Yoga connects to a database it checks to see if the internal database
+schema represenation has been created. If it hasn't then it is. You can reset the
+schema in order to have SQL Yoga regenerate it the next time a connection is made.
+
 <br>
 
 ## <a name="dbschema_tableExists"></a>dbschema_tableExists
@@ -1195,9 +1199,7 @@ DEPRECATED
 | Name | Description |
 |:---- |:----------- |
 | `pTable` |  The name of the table
-[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* \package Schema |
+[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -1216,9 +1218,7 @@ DEPRECATED
 | Name | Description |
 |:---- |:----------- |
 | `pTable` |  The name of the table
-[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* \package Schema |
+[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -1312,10 +1312,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array.
-* \param[out] @xOutArray Upon completion holds a numerically indexed array. The keys are column names and values are column values. \
-      *                    If xOutArray already contains numerical indexes then this command will add the returned records to the end.
-*
-* \package SQL Query |
+@xOutArray: Upon completion holds a numerically indexed array. The keys are column names and values are column values. If xOutArray already contains numerical indexes then this command will add the returned records to the end. |
 
 <br>
 
@@ -1329,6 +1326,26 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Returns**: Error message.
 
+**Description**:
+
+When converting a cursor to records any relationships that have been defined will be used to transform the flat
+SQL results into a hierarchy representing defined relationships. Each record will have a `@table` key in the array
+that contains the name of the table the record represents.
+
+An example of a Records array that has a lesson table with step table children:
+
+```
+theRecordsA[1]["@table"] = "lesson"
+theRecordsA[1]["id"] = "12"
+theRecordsA[1]["title"] = "my lesson title"
+theRecordsA[1]["steps"][1]["@table"] = "steps"
+theRecordsA[1]["steps"][1]["id"] = "36"
+theRecordsA[1]["steps"][1]["title"] = "My step title"
+theRecordsA[1]["steps"][2]["@table"] = "steps"
+theRecordsA[1]["steps"][2]["id"] = "58"
+theRecordsA[1]["steps"][2]["title"] = "Another step title"
+```
+
 <br>
 
 ## <a name="sqlquery_create"></a>sqlquery_create
@@ -1339,7 +1356,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Summary**: Creates a record in a table.
 
-**Returns**: Error string in 'the result', number of affected rows in `it`.
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error string
 
 **Parameters**:
 
@@ -1350,7 +1367,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Description**:
 
-This command will perform a CREATE based on the parameters you pass in.
+This command will perform a `CREATE` based on the parameters you pass in.
 
 ```
 ## Create lesson
@@ -1377,12 +1394,12 @@ put the result into theError
 |:---- |:----------- |
 | `pTemplateOrTableName` |  The name of a SQL Query Template or table in your database.
 [pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* The returned array represents the SQL query. You should not modify this array yourself but rather use
-* the SQL Query Object API to get and set properties.
-*
-* \package SQL Query |
+[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+The returned array represents the SQL query. You should not modify this array yourself but rather use
+the SQL Query Object API to get and set properties.
 
 <br>
 
@@ -1401,9 +1418,7 @@ put the result into theError
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array.
-* \param[out] @xOutArrayA Upon completion this will hold row values. The keys are column names and values are column values.
-*
-* \package SQL Query |
+@xOutArrayA: Upon completion this will hold row values. The keys are column names and values are column values. |
 
 <br>
 
@@ -1413,17 +1428,15 @@ put the result into theError
 
 **Syntax**: `sqlquery_delete <pQueryA>`
 
-**Summary**: Executes a DELETE query using the "where clause" of the SQL Query Object.
+**Summary**: Executes a `DELETE` query using the `where clause` of the SQL Query Object.
 
-**Returns**: Error message in 'the result', affected rows in `it`
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 <br>
 
@@ -1445,39 +1458,36 @@ put the result into theError
 
 **Description**:
 
-### Properties
-
 | Property | Description |
 | -------- |:----------- |
 | `column delimiter` | When retrieving a query as data or converting a query cursor to data the column delimiter is used. Default is TAB. |
-| `column names length` | Allows you to explicitly select just column name (short), the table and column name (full) or the default behavior. |
-| `conditions` | A string representing the search conditions for the SQL query. You can use english or SQL operators. You can also use binding. A condition using english operators would look something like this: <br /><br />  *lesson.name contains :1 AND lesson.description contains :2*<br /> <br />If you are using binding then pass in the binding values as parameters 4 - n, where n = the number of binding variables you use in your conditions string. The following english operators are supported: <br /> <br /> IS, IS NOT, IS GREATER THAN, IS GREATER THAN OR EQUAL TO, IS LESS THAN, IS LESS THAN OR EQUAL TO, IS IN, IS NOT IN, CONTAINS, DOES NOT CONTAIN, BEGINS WITH, ENDS WITH, DOES NOT BEGIN WITH, DOES NOT END WITH |
-| `condition bindings` | A numerically indexed array. The value of [1] will be used to replace :1 in the conditions, [2] for :2, and so on. |
+| `column names length` | Allows you to explicitly select just column name (`short`), the table and column name (`full`) or the default behavior. |
+| `conditions` | A string representing the search conditions for the SQL query. You can use english or SQL operators. You can also use binding. A condition using english operators would look something like this: <br /><br />  `lesson.name contains :1 AND lesson.description contains :2`<br /> <br />If you are using binding then pass in the binding values as parameters 4 - n, where n = the number of binding variables you use in your conditions string. The following english operators are supported: <br /> <br /> `IS`, `IS NOT`, `IS GREATER THAN`, `IS GREATER THAN OR EQUAL TO`, `IS LESS THAN`, `IS LESS THAN OR EQUAL TO`, `IS IN`, `IS NOT IN`, `CONTAINS`, `DOES NOT CONTAIN`, `BEGINS WITH`, `ENDS WITH`, `DOES NOT BEGIN WITH`, `DOES NOT END WITH` |
+| `condition bindings` | A numerically indexed array. The value of `[1]` will be used to replace `:1` in the conditions, `[2]` for `:2`, and so on. |
 | `connection` | Name of connection to use when querying database. |
-| `cursor id` | The id of the RevDB cursor associated with the SQL Query object. This only returns a positive value if you use sqlquery_retrieve. |
+| `cursor id` | The id of the RevDB cursor associated with the SQL Query object. This only returns a positive value if you use `sqlquery_retrieve`. |
 | `database type` | The type of database that the object's connection points to. |
-| `distinct` | Returns true/false. True means SQL query returns DISTINCT results. |
-| `find` | Can be set to "first" to only return the first record found. |
-| `from clause` | The FROM clause of the query. |
-| `full column names [deprecated - see column names length]` | Returns true if the query will include both the table name and field name in the column name of query results. This only applies when SQL Yoga is automatically generating the SELECT clause. |
+| `distinct` | Returns `true`/`false`. True means SQL query returns `DISTINCT` results. |
+| `find` | Can be set to `first` to only return the first record found. |
+| `from clause` | The `FROM` clause of the query. |
 | `group by` | Determines how returned rows are grouped. |
 | `having` | Used to filter the rows returned using group by. |
-| `join clause` | The JOIN clause of the query. |
-| `number of records` | The number of records in the object's cursor. A cursor is opened using sqlquery_retrieve. |
+| `join clause` | The `JOIN` clause of the query. |
+| `number of records` | The number of records in the object's cursor. A cursor is opened using `sqlquery_retrieve`. |
 | `limit` | The number of rows to limit the result to. Useful for large record sets of which you only want a certain number. Default is empty. |
 | `offset` | The number of rows to skip when returning the results. Setting this to 21 would skip records 1 to 20. Default is empty. |
 | `order by` | Fields to sort records by. |
-| `query` | The full SELECT query for the object. This query is used when opening a cursor or retrieving data. |
-| `query is at end` | Returns true if the object's cursor is at the end of available records. A cursor is opened using sqlquery_retrieve. |
-| `query is at start` | Returns true if the object's cursor is at the beginning of available records. A cursor is opened using sqlquery_retrieve. |
-| `[related table] joins` | The related tables to include in the results. If you have defined Table Objects and Relationship Objects then you can simply pass in a string like "LEFT JOIN related_table_name". The string will be parsed and the ON portion of the JOIN will be included. If you have not defined Relationship Objects for your Table Objects then you must pass in the full join string, i.e. "JOIN related_table_name ON field = field". |
-| `row delimiter` | When retrieving a query as data or converting a query cursor to data the row delimiter is used. Default is CR. |
+| `query` | The full `SELECT` query for the object. This query is used when opening a cursor or retrieving data. |
+| `query is at end` | Returns true if the object's cursor is at the end of available records. A cursor is opened using `sqlquery_retrieve`. |
+| `query is at start` | Returns `true` if the object's cursor is at the beginning of available records. A cursor is opened using `sqlquery_retrieve`. |
+| `[related table] joins` | The related tables to include in the results. If you have defined Table Objects and Relationship Objects then you can simply pass in a string like `LEFT JOIN related_table_name`. The string will be parsed and the `ON` portion of the `JOIN` will be included. If you have not defined Relationship Objects for your Table Objects then you must pass in the full join string, i.e. `JOIN related_table_name ON field = field`. |
+| `row delimiter` | When retrieving a query as data or converting a query cursor to data the row delimiter is used. Default is `CR`. |
 | `select clause` | Returns the fields to retrieve from the database. |
-| `sort by` | alias for 'order by'. |
+| `sort by` | alias for `order by`. |
 | `table` | The name of the primary table for the SQL Query Object. |
 | `table as` | The alias to use for the table in the query. |
 | `tables` | A line delimited list of all tables in the query. |
-| `where clause` | The WHERE clause of the query. |
+| `where clause` | The `WHERE` clause of the query. |
 
 <br>
 
@@ -1489,15 +1499,13 @@ put the result into theError
 
 **Summary**: Navigates to the first record in a SQL Query Object's database cursor.
 
-**Returns**: true/false
+**Returns**: Boolean
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 <br>
 
@@ -1509,15 +1517,13 @@ put the result into theError
 
 **Summary**: Navigates to the last record in a SQL Query Object's database cursor.
 
-**Returns**: true/false
+**Returns**: Boolean
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 <br>
 
@@ -1529,15 +1535,13 @@ put the result into theError
 
 **Summary**: Navigates to the next record in a SQL Query Object's database cursor.
 
-**Returns**: true/false
+**Returns**: Boolean
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 <br>
 
@@ -1549,15 +1553,13 @@ put the result into theError
 
 **Summary**: Navigates to the previous record in a SQL Query Object's database cursor.
 
-**Returns**: true/false
+**Returns**: Boolean
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 <br>
 
@@ -1588,7 +1590,12 @@ put the result into theError
 
 **Summary**: Opens a database cursor for a SQL Query object.
 
-**Returns**: Error string in 'the result', cursor id in `it`.
+**Returns**: <br>**it**: Cursor id<br>**the result**: Error string
+
+**Description**:
+
+Use this command to open a database cursor after setting the appropriate properties of
+a SQL Query Object. After opening a cursor you can interact with the cursor using the sqlquery handlers listed below.
 
 <br>
 
@@ -1607,21 +1614,20 @@ put the result into theError
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-* \param[out] @xOutArray Upon completion holds a numerically indexed array. The keys are column names and values are column values. \
-      *                    If xOutArray already contains numerical indexes then this command will add the returned records to the end.
-*
-* This handler will execute the query property of a SQL Query OBject and convert any returned records\
-* into a multi-dimensional array. Each row in the database cursor will be represented by a number in \
-      * the first dimension. Each column in each row will be contained in the second dimension for that number.
-*
-* Example of what a cursor with 2 columns (name and email) and 2 rows:
-* <pre>theDataA[1]["name"]
-* theDataA[1]["email"]
-* theDataA[2]["name"]
-* theDataA[2]["email"]
-*</pre>
-*
-* \package SQL Query |
+@xOutArray: Upon completion holds a numerically indexed array. The keys are column names and values are column values. If `xOutArray` already contains numerical indexes then this command will add the returned records to the end. |
+
+**Description**:
+
+This handler will execute the query property of a SQL Query OBject and convert any returned records into a multi-dimensional array. Each row in the database cursor will be represented by a number in the first dimension. Each column in each row will be contained in the second dimension for that number.
+
+Example of what a cursor with 2 columns (name and email) and 2 rows:
+
+```
+theDataA[1]["name"]
+theDataA[1]["email"]
+theDataA[2]["name"]
+theDataA[2]["email"]
+```
 
 <br>
 
@@ -1639,13 +1645,12 @@ put the result into theError
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-* \param[out] @xOutData Upon completion the data returned will be in this parameter.
-*
-* The 'column delimter' and 'row delimiter' properties of the SQL Query Object will be \
-      * used to delimit columns and rows.
-*
-* \package SQL Query |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`.
+@xOutData: Upon completion the data returned will be in this parameter. |
+
+**Description**:
+
+The 'column delimter' and 'row delimiter' properties of the SQL Query Object will be used to delimit columns and rows.
 
 <br>
 
@@ -1664,26 +1669,25 @@ put the result into theError
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-* \param[out] @xOutRecordsA Upon completion holds a numerically indexed array. If you pass in an array \
-      *                                             that already has numerical indexes then the array will be added to.
-*
-* When retreiving query results as records any relationships that have been defined using Table and Relationship \
-      * objects will be used to transform the flat SQL results into a hierarchy representing defined relationships. \
-      * Each record will have a "@table" key in the array that contains the name of the table the record represents.
-*
-* An example of a Records array that has a lesson table with step table children.
-* <pre>theRecordsA[1]["@table"] = "lesson"
-* theRecordsA[1]["id"] = "12"
-* theRecordsA[1]["title"] = "my lesson title"
-* theRecordsA[1]["steps"][1]["@table"] = "steps"
-* theRecordsA[1]["steps"][1]["id"] = "36"
-* theRecordsA[1]["steps"][1]["title"] = "My step title"
-* theRecordsA[1]["steps"][2]["@table"] = "steps"
-* theRecordsA[1]["steps"][2]["id"] = "58"
-* theRecordsA[1]["steps"][2]["title"] = "Another step title"
-* </pre>
-*
-* \package SQL Query |
+@xOutRecordsA: Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
+
+**Description**:
+
+When retreiving query results as records any relationships that have been defined using Table and Relationship  objects will be used to transform the flat SQL results into a hierarchy representing defined relationships. Each record will have a `@table` key in the array that contains the name of the table the record represents.
+
+An example of a Records array that has a lesson table with step table children:
+
+```
+theRecordsA[1]["@table"] = "lesson"
+theRecordsA[1]["id"] = "12"
+theRecordsA[1]["title"] = "my lesson title"
+theRecordsA[1]["steps"][1]["@table"] = "steps"
+theRecordsA[1]["steps"][1]["id"] = "36"
+theRecordsA[1]["steps"][1]["title"] = "My step title"
+theRecordsA[1]["steps"][2]["@table"] = "steps"
+theRecordsA[1]["steps"][2]["id"] = "58"
+theRecordsA[1]["steps"][2]["title"] = "Another step title"
+```
 
 <br>
 
@@ -1695,7 +1699,7 @@ put the result into theError
 
 **Summary**: Sets properties on a SQL Query Object array.
 
-@xQueryA: A SQL Query Object array as created using sqlquery_createObject().
+@xQueryA: A SQL Query Object array as created using `sqlquery_createObject()`.
 
 **Returns**: empty
 
@@ -1704,32 +1708,31 @@ put the result into theError
 | Name | Description |
 |:---- |:----------- |
 | `pProp` |  The property to set. |
-| `pValue` |  The value to set the property to.
+| `pValue` |  The value to set the property to. |
 
-### Properties
+**Description**:
 
 | Property | Description |
 | -------- |:----------- |
 | `column delimiter` | When retrieving a query as data or converting a query cursor to data the column delimiter is used. Default is TAB. |
-| `column names length` | Allows you to explicitly select just column name (short), the table and column name (long) or the default behavior. The setting only applies to columns that SQL Yoga generates the SQL for. If you manually set the "select clause" property of the query object this setting will only affect any entries entered as TABLE_NAME.*. |
-| `conditions` | A string representing the search conditions for the SQL query. You can use english or SQL operators. You can also use binding variables with the one caveat being that you need to put single quotes around the binding variables if you are using a string. This is necessary as some conditions in SQL WHERE statements can break if wrapped in single quotes. A condition using english operators would look something like this: <br /><br /> *lesson.name contains ':1' AND lesson.description contains ':2' AND lesson.id is in :3* <br /><br /> If you are using binding then pass in the binding values as parameters 4 - n, where n = the number of binding variables you use in your conditions string. Support english operators are:<br /><br />IS, IS NOT, IS GREATER THAN, IS GREATER THAN OR EQUAL TO, IS LESS THAN, IS LESS THAN OR EQUAL TO, IS IN, IS NOT IN, IS BETWEEN, CONTAINS, DOES NOT CONTAIN, BEGINS WITH, ENDS WITH, DOES NOT BEGIN WITH, DOES NOT END WITH |
-| `condition bindings` | A numerically indexed array. The value of [1] will be used to replace :1 in the conditions, [2] for :2, and so on. |
+| `column names length` | Allows you to explicitly select just column name (`short`), the table and column name (`long`) or the default behavior. The setting only applies to columns that SQL Yoga generates the SQL for. If you manually set the "select clause" property of the query object this setting will only affect any entries entered as `TABLE_NAME.*`. |
+| `conditions` | A string representing the search conditions for the SQL query. You can use english or SQL operators. You can also use binding variables with the one caveat being that you need to put single quotes around the binding variables if you are using a string. This is necessary as some conditions in SQL WHERE statements can break if wrapped in single quotes. A condition using english operators would look something like this: <br /><br /> `lesson.name contains ':1' AND lesson.description contains ':2' AND lesson.id is in :3` <br /><br /> If you are using binding then pass in the binding values as parameters 4 - n, where n = the number of binding variables you use in your conditions string. Support english operators are:<br /><br />`IS`, `IS NOT`, `IS GREATER THAN`, `IS GREATER THAN OR EQUAL TO`, `IS LESS THAN`, `IS LESS THAN OR EQUAL TO`, `IS IN`, `IS NOT IN`, `IS BETWEEN`, `CONTAINS`, `DOES NOT CONTAIN`, `BEGINS WITH`, `ENDS WITH`, `DOES NOT BEGIN WITH`, `DOES NOT END WITH` |
+| `condition bindings` | A numerically indexed array. The value of `[1]` will be used to replace `:1` in the conditions, `[2]` for `:2`, and so on. |
 | `connection` | Name of connection to use when querying database. Default is the default connection for the Database Object. |
-| `distinct` | Set to true/false to affect whether a SQL query returns DISTINCT results. |
-| `find` | Set to "first" to only return the first record in the result. |
-| `full column names [deprecated - see column names length]` | Set to true to include both the table name and field name in the column name of query results. |
+| `distinct` | Set to `true`/`false` to affect whether a SQL query returns `DISTINCT` results. |
+| `find` | Set to `first` to only return the first record in the result. |
 | `group by` | Determines how returned rows are grouped. |
 | `having` | Used to filter the rows returned using group by. |
 | `limit` | The number of rows to limit the result to. Useful for large record sets of which you only want a certain number. Default is empty. |
 | `offset` | The number of rows to skip when returning the results. Setting this to 21 would skip records 1 to 20. Default is empty. |
 | `order by` | Fields to sort records by. |
-| `[related table] joins` | The related tables to include in the results. If you have defined Table Objects and Relationship Objects then you can simply pass in a string like "LEFT JOIN related_table_name". The string will be parsed and the ON portion of the JOIN will be included. If you have not defined Relationship Objects for your Table Objects then you must pass in the full join string, i.e. "JOIN related_table_name ON field = field". |
+| `[related table] joins` | The related tables to include in the results. If you have defined Table Objects and Relationship Objects then you can simply pass in a string like `LEFT JOIN related_table_name`. The string will be parsed and the `ON` portion of the `JOIN` will be included. If you have not defined Relationship Objects for your Table Objects then you must pass in the full join string, i.e. `JOIN related_table_name ON field = field`. |
 | `report null` | Set to true to return "NULL" as the column value if a column is NULL. Default is 'false' in which case empty is returned for the column value. |
-| `row delimiter` | When retrieving a query as data or converting a query cursor to data the row delimiter is used. Default is CR. |
-| `select clause` | Fields to retrieve from the database. The default is empty which means all fields for all tables in the query. Use the syntax TABLE.* to include all fields for a table. |
-| `sort by` | alias for 'order by'. |
-| `table` | The name of the primary table for the SQL Query Object. You can pass in "TABLE as ALIAS_NAME" to specify an alias for the table in the query. When setting the 'table' property the "select clause", "related table joins", "group by", "having" and "conditions" properties are reset. |
-| `table as` | The alias to use for the table in the query. | |
+| `row delimiter` | When retrieving a query as data or converting a query cursor to data the row delimiter is used. Default is `CR`. |
+| `select clause` | Fields to retrieve from the database. The default is empty which means all fields for all tables in the query. Use the syntax `TABLE.*` to include all fields for a table. |
+| `sort by` | alias for `order by`. |
+| `table` | The name of the primary table for the SQL Query Object. You can pass in `TABLE as ALIAS_NAME` to specify an alias for the table in the query. When setting the `table` property the `select clause`, `related table joins`, `group by`, `having` and `conditions` properties are reset. |
+| `table as` | The alias to use for the table in the query. |
 
 <br>
 
@@ -1812,13 +1815,13 @@ You can see that the WHERE clause searches the name field of the food table for 
 
 **Summary**: Updates a record in a table.
 
-**Returns**: Error string in 'the result', number of affected rows in `it`.
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error string\
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pConditions` |  The search conditions. This can be an array of search parameters, a primary key value or an exact string to assign to the WHERE clause. You can pass in an empty value for pConditions if there is no primary key for the table. |
+| `pConditions` |  The search conditions. This can be an array of search parameters, a primary key value or an exact string to assign to the `WHERE` clause. You can pass in an empty value for `pConditions` if there is no primary key for the table. |
 | `pParamsA` |  An array of key value pairs used to perform the update. |
 
 **Description**:
@@ -1831,7 +1834,6 @@ put 0 into theValuesA["draft"]
 sqlquery_update "lessons", 2, theValuesA
 put the result into theError
 
-```
 ## Update lesson with id of 2
 sqlquery_update "lessons", "id = 2", theValuesA
 put the result into theError
@@ -1853,19 +1855,18 @@ put the result into theError
 
 **Summary**: Creates a SQL Query Template.
 
-**Returns**: Error message in 'the result', SQL Query Template reference array in `it`
+**Returns**: <br>**it**: SQL Query Template reference array<br>**the result**: Error message
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
 | `pName` |  The name of the SQL Query Template.
-[pDBKey]: Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* A SQL Query Template allows you to preconfigure settings that can be used to create new \
-      * SQL Query Objects.
-*
-* \package SQL Query Template |
+[pDBKey]: Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+A SQL Query Template allows you to preconfigure settings that can be used to create new SQL Query Objects.
 
 <br>
 
@@ -1896,47 +1897,31 @@ put the result into theError
 | Name | Description |
 |:---- |:----------- |
 | `pProp` |  Property to get value for.
-[pDBKey]:
-*
-* <b>Properties:</b>
-*
-* <b>column delimiter</b>:
-*
-* <b>conditions</b>:
-*
-* <b>database</b>:
-*
-* <b>distinct</b>:
-*
-* <b>from clause</b>:
-*
-* <b>full column names</b>:
-*
-* <b>group by</b>:
-*
-* <b>join clause</b>:
-*
-* <b>order by</b>:
-*
-* <b>query</b>:
-*
-* <b>[related table] joins</b>:
-*
-* <b>report null</b>:
-*
-* <b>row delimiter</b>:
-*
-* <b>select clause</b>:
-*
-* <b>table</b>:
-*
-* <b>table as</b>:
-*
-* <b>where clause</b>:
-*
-* \note You must create a Connection in your Database object before calling this function.
-*
-* \package SQL Query Template |
+[pDBKey]: |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `column delimiter` | |
+| `conditions` | |
+| `database` | |
+| `distinct` | |
+| `from clause` | |
+| `full column names` | |
+| `group by` | |
+| `join clause` | |
+| `order by` | |
+| `query` | |
+| `[related table] joins` | |
+| `report null` | |
+| `row delimiter` | |
+| `select clause` | |
+| `table` | |
+| `table as` | |
+| `where clause` | |
+
+*Note:* You must create a Connection in your Database object before calling this function.
 
 <br>
 
@@ -1954,35 +1939,24 @@ put the result into theError
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  Property to get value for.
-*
-* <b>Properties:</b>
-*
-* <b>column delimiter</b>:
-*
-* <b>conditions</b>:
-*
-* <b>distinct</b>:
-*
-* <b>full column names</b>:
-*
-* <b>group by</b>:
-*
-* <b>order by</b>:
-*
-* <b>[related table] joins</b>:
-*
-* <b>report null</b>:
-*
-* <b>row delimiter</b>:
-*
-* <b>select clause</b>:
-*
-* <b>table</b>:
-*
-* <b>table as</b>:
-*
-* \package SQL Query Template |
+| `pProp` |  Property to get value for. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `column delimiter` | |
+| `conditions` | |
+| `distinct` | |
+| `full column names` | |
+| `group by` | |
+| `order by` | |
+| `[related table] joins` | |
+| `report null` | |
+| `row delimiter` | |
+| `select clause` | |
+| `table` | |
+| `table as` | |
 
 <br>
 
@@ -1992,7 +1966,7 @@ put the result into theError
 
 **Syntax**: `sqlrecord_columnPassesThru(<pRecordA>,<pColumn>)`
 
-**Summary**: Returns a boolean value specifying whether or not a column value passes through to the db when bein inserted.
+**Summary**: Returns a boolean value specifying whether or not a column value passes through to the db when being inserted.
 
 **Returns**: Boolean
 
@@ -2019,7 +1993,7 @@ a particular column.
 
 **Summary**: Creates records in a database using a SQL Record object.
 
-**Returns**: Error message in 'the result', affected rows in `it`
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
 
 **Parameters**:
 
@@ -2062,13 +2036,13 @@ will not be included in the CREATE statement.
 |:---- |:----------- |
 | `pTable` |  Name of the table to create the Record array for.
 [pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* A SQL Record object represents a table record. An array is used to hold the object values. You should always use sqlrecord_set to
-* update values in this array as there are special keys in the array that get updated when setting values. In addition, \
-      * sqlrecord_get/set will throw errors if you try to set the value of a column not in the table which can help catch bugs early on.
-*
-* \package SQL Record |
+[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+A SQL Record object represents a table record. An array is used to hold the object values. You should always use `sqlrecord_set` to
+update values in this array as there are special keys in the array that get updated when setting values. In addition,
+`sqlrecord_get`/`sqlrecord_set` will throw errors if you try to set the value of a column not in the table which can help catch bugs early on.
 
 <br>
 
@@ -2080,7 +2054,25 @@ will not be included in the CREATE statement.
 
 **Summary**: Deletes records in a database using the Record array(s) passed in.
 
-**Returns**: Error message in 'the result', affected rows in `it`
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
+
+**Description**:
+
+This command deletes records from the database based on the Record array(s) passed in.
+
+```
+## Find lesson record in db with id of 12 and store in theRecordA
+sqlrecord_find "lessons", 12, theRecordA
+
+sqlrecord_delete theRecordA
+put the result into theError
+```
+
+Delete callbacks in your Table Object definitions will be called and
+broadcasts will be sent to callbacks during this operation.
+
+After this handler completes xRecordsA will only contain SQL Record(s) with the`"@table` key.
+Other keys will have been removed since the data no longer exists in the database.
 
 <br>
 
@@ -2146,7 +2138,7 @@ put the result into theError
 
 **Description**:
 
-pProp can be a built-in property, a column in the SQL Record's table
+`pProp` can be a built-in property, a column in the SQL Record's table
 or a custom property. The built-in properties are:
 
 | Property | Description |
@@ -2155,10 +2147,10 @@ or a custom property. The built-in properties are:
 | `@database` | The name of the database object the SQL record is associated with. |
 | `@connection` | The connection object the SQL Record should use. |
 
-If pProp is not a built-in property or a column then it is assumed that it is a
+If `pProp` is not a built-in property or a column then it is assumed that it is a
 custom property that you have defined in the table behavior stack script (`TABLE_NAME table behavior`)
 for the SQL Record's table. The function that will be called will be `TABLE_NAME_getPROP`.
-For example:
+For example, a custom property named `short description` for the `lessons` table would be defined as follows:
 
 ```
 function lessons_getShortDescription pRecordA
@@ -2182,14 +2174,14 @@ end lessons_getShortDescription
 
 | Name | Description |
 |:---- |:----------- |
-| `pTable` |  The table whose related records should be retrieved.
-*
-* All records in pTable related to the record stored in xRecordsA will be retrieved \
-      * from the database and stored in xRecordsA[TABLE_NAME]. \
-      * Note that xRecordsA can be a numerically indexed array of Record arrays if you want \
-      * to retrieve related records for many records at once.
-*
-* \package SQL Record |
+| `pTable` |  The table whose related records should be retrieved. |
+
+**Description**:
+
+All records in pTable related to the record stored in xRecordsA will be retrieved
+from the database and stored in `xRecordsA[TABLE_NAME]`.
+Note that `xRecordsA` can be a numerically indexed array of Record arrays if you want
+to retrieve related records for many records at once.
 
 <br>
 
@@ -2202,6 +2194,22 @@ end lessons_getShortDescription
 **Summary**: Links two records represented by xRecord1A and xRecord2A together in the database.
 
 **Returns**: Error message
+
+**Description**:
+
+This handler will link two records together if you have defined a relationship between
+the two tables. You just need to fill in the column keys for each record that are
+needed to uniquely identify them.
+
+```
+put sqlrecord_createObject("lessons") into theLessonA
+sqlrecord_set theLessonA, "id", 2
+
+put sqlrecord_createObject("steps") into theStepA
+sqlrecord_set theStepA, "id", 15
+
+sqlrecord_link theLessonA, theStepA
+```
 
 <br>
 
@@ -2242,7 +2250,7 @@ The built-in properties are:
 If pProp is not a built-in property or a column then it is assumed that it is a
 custom property that you have defined in the table behavior stack script (`TABLE_NAME table behavior`)
 for the SQL Record's table. The function that will be called will be `TABLE_NAME_setPROP`.
-For example:
+For example, a custom property named `search terms` for the `lessons` table would be defined as follows:
 
 ```
 function lessons_setSearchTerms pRecordA, pValue
@@ -2262,6 +2270,22 @@ end lessons_setSearchTerms
 
 **Returns**: Error message
 
+**Description**:
+
+This handler will unlink two records from each other if you have defined a relationship between
+the two tables. You just need to fill in the column keys for each record that are
+needed to uniquely identify them.
+
+```
+put sqlrecord_createObject("lessons") into theLessonA
+sqlrecord_set theLessonA, "id", 2
+
+put sqlrecord_createObject("steps") into theStepA
+sqlrecord_set theStepA, "id", 15
+
+sqlrecord_unlink theLessonA, theStepA
+```
+
 <br>
 
 ## <a name="sqlrecord_update"></a>sqlrecord_update
@@ -2272,26 +2296,27 @@ end lessons_setSearchTerms
 
 **Summary**: Updates records in a database using a SQL Record object.
 
-**Returns**: Error message in 'the result', affected rows in `it`
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
-| `pRefreshRecords` |  Pass in true to refresh the record objects with new data.
-*
-* This command updates records in the database based on the SQL Record objects you pass in. Note that the primary key \
-      * column will NOT be updated.
-*
-* <pre>sqlrecord_find "lessons", theID, theRecordA
-* sqlrecord_set theRecordA, "title", "A new title"
-* sqlrecord_update theRecordA
-* </pre>
-*
-* Update callbacks in your Table Object definitions will be called and \
-      * broadcasts will be sent to callbacks during this operation.
-*
-* \package SQL Record |
+| `pRefreshRecords` |  Pass in true to refresh the record objects with new data. |
+
+**Description**:
+
+This command updates records in the database based on the SQL Record objects you pass in. Note that the primary key
+column will NOT be updated.
+
+```
+sqlrecord_find "lessons", theID, theRecordA
+sqlrecord_set theRecordA, "title", "A new title"
+sqlrecord_update theRecordA
+```
+
+Update callbacks in your Table Object definitions will be called and
+broadcasts will be sent to callbacks during this operation.
 
 <br>
 
@@ -2584,34 +2609,22 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 |:---- |:----------- |
 | `pTableA` |  Name of the table to get a property for. |
 | `pProp` |  The property to get.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* <b>Properties:</b>
-*
-| `conditions` | If a Table object is an alias to another table then this property returns any conditions that have been set. \ |
-      *                                 The conditions are used to filter the table content that the alias represents. The format is \
-      *                                  FIELD=VALUE,FIELD2=VALUE2,...
-*
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `conditions` | If a Table object is an alias to another table then this property returns any conditions that have been set. The conditions are used to filter the table content that the alias represents. The format is `FIELD=VALUE,FIELD2=VALUE2,...` |
 | `database` | The name of the Database object the Table object is associated with. |
-*
 | `fields` | A return delimited list of the fields in the table. |
-*
-| `fields array` | The array containing all field information for the table. \ |
-      *                                  The keys are the names of the fields. Each field key has properties such as name, type, meta type, etc.
-*
+| `fields array` | The array containing all field information for the table. The keys are the names of the fields. Each field key has properties such as `name`, `type`, `meta type`, etc. |
 | `name` | The name of the Table object. |
-*
 | `primary key` | A comma delimited list of field names that make up the primary key for the table. |
-*
-| `relationships` | A return delimitd list of the names of relationships associated with the table. |
-*
+| `relationships` | A return delimited list of the names of relationships associated with the table. |
 | `scopes` | A return delimited list of the names of the Table object's Scope objects. |
-*
 | `table aliases` | A return delimited list of names of Table objects that are aliases to the Table object. |
-*
-| `type` | The type of the Table object - "table" or "alias". |
-*
-* \package Table |
+| `type` | The type of the Table object - `table` or `alias`. |
 
 <br>
 
@@ -2631,9 +2644,7 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 |:---- |:----------- |
 | `pTableA` |  Table name or Table Reference array. |
 | `pScopeName` |  Name of scope.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTableA is a name and not a reference array.
-*
-* \package Table |
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTableA is a name and not a reference array. |
 
 <br>
 
@@ -2654,19 +2665,15 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 | `pTableA` |  Name of the table to get a property for. |
 | `pProp` |  The property to get. |
 | `pValue` |  The value.
-[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
-*
-* <b>Properties:</b>
-*
-* <b>before update callback</b>:
-*
-* <b>conditions</b>:
-*
-* <b>primary key</b>:
-*
-* <b>type</b>:
-*
-* \package Table |
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `conditions` | |
+| `primary key` | |
+| `type` | |
 
 <br>
 
@@ -2761,7 +2768,13 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 **Summary**: Creates a Relationship Object.
 
-**Returns**: Error message in 'the result', Relationship Reference array in `it`.
+**Returns**: <br>**it**: Relationship Reference array<br>**the result**: Error message
+
+**Description**:
+
+Internally relationships are stored used numerical indexes but if you would like to
+provide a name for lookup purposes you may. If you specify a name it is up to you to ensure that names
+are unique.
 
 <br>
 
@@ -2780,9 +2793,7 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 | Name | Description |
 |:---- |:----------- |
 | `pRelationA` |  Relationship Reference array or relationship name.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
-*
-* \package Table Relationship |
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
 
 <br>
 
@@ -2802,45 +2813,29 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 |:---- |:----------- |
 | `pRelationA` |  Relationship name. |
 | `pProp` |  Property to retrieve.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
-*
-* <b>Properties:</b>
-*
-* <b>connection</b>:
-*
-| `cross-reference table` | The name of the table that connects the left and right tables in a n-n (many-to-many) relationship. |
-*
-| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
-*
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `connection` | |
+| `cross-reference table` | The name of the table that connects the left and right tables in a `n-n` (`many-to-many`) relationship. |
+| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format `COL=VALUE`, escaping and quoting VALUES as needed. |
 | `cross-reference table key for left table without values` | Returns the keys used for to link the cross-reference table to the left table with any hard coded column values stripped. |
-*
-| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
-*
+| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format `COL=VALUE`, escaping and quoting VALUES as needed. |
 | `cross-reference table key for right table without values` | Returns the keys used for to link the cross-reference table to the right table with any hard coded column values stripped. |
-*
 | `database` | The name of the database the Relationship object is associated with. |
-*
 | `left table key` | A comma delimited list of field(s) used as the key in the left table. |
-*
 | `left table key` | A comma delimited list of field(s) used as the key in the left table. |
-*
 | `left table key without values` | Returns the keys used for the left table with any hard coded column values stripped. |
-*
 | `right table key without values` | Returns the keys used for the right table with any hard coded column values stripped. |
-*
 | `name` | The name of the Relationship object. |
-*
 | `order by` | The column to sort the records in the relationship by when they are retrieved from the database. |
-*
-* <b>owner</b>:
-*
+| `owner` | |
 | `right table` | The name of the right table in the relationship. This can also be thought of as the child table. |
-*
 | `right table key` | A comma delimited list of field(s) used as the key in the right table. |
-*
-| `type` | Type of relationship. 'n-n' (many-to-many'), '1-n' ('one-to-many') or '1-1' ('one-to-one'). |
-*
-* \package Table Relationship |
+| `type` | Type of relationship. `n-n` (`many-to-many`), `1-n` (`one-to-many`) or `1-1` (`one-to-one`). |
 
 <br>
 
@@ -2861,33 +2856,23 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 | `pRelationA` |  Relationship Reference array or relationship name. |
 | `pProp` |  Property to retrieve. |
 | `pValue` |  Value to set property to.
-[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
-*
-* <b>Properties:</b>
-*
-| `cross-reference table` | The name of the table that connects the left and right tables in a n-n (many-to-many) relationship. |
-*
-| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
-*
-| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
-*
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `cross-reference table` | The name of the table that connects the left and right tables in a `n-n` (`many-to-many`) relationship. |
+| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format `COL=VALUE`, escaping and quoting `VALUES` as needed. |
+| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format `COL=VALUE`, escaping and quoting `VALUES` as needed. |
 | `left table` | The name of the left table in the relationship. This can also be thought of as the parent table. |
-*
 | `left table key` | A comma delimited list of field(s) used as the key in the left table. |
-*
 | `name` | The name of the Relationship object. |
-*
 | `order by` | The column to sort the records in the relationship by when they are retrieved from the database. |
-*
-* <b>owner</b>:
-*
+| `owner` | |
 | `right table` | The name of the right table in the relationship. This can also be thought of as the child table. |
-*
 | `right table key` | A comma delimited list of field(s) used as the key in the right table. |
-*
-| `type` | Type of relationship. 1-n (one-to-many), 1-1 (one-to-one) or n-n (many-to-many). |
-*
-* \package Table Relationship |
+| `type` | Type of relationship. `1-n` (`one-to-many`), `1-1` (`one-to-one`) or `n-n` (`many-to-many`). |
 
 <br>
 

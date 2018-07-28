@@ -2427,7 +2427,8 @@ put sqlyoga_array("id:1", "label:My Record") into tDataA
 
 ```
 put "a value" into theFieldsA[1]
-sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2] |
+sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2]
+``` |
 
 <br>
 

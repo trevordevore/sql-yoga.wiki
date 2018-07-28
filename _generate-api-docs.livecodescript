@@ -23,18 +23,22 @@ command generateSQLYogaAPIDocs pRootFolder, pDocFolder
   local tFilename, tScript
   local tHandlerLinks, tContent
 
+  ##########
   # SQL Yoga API
+  ##########
   put pRootFolder & "/sqlyoga.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 
-  put pRootFolder & "/sqlyoga_development.livecodescript" into tFilename
+  put pRootFolder & "/sqlyoga_schema.livecodescript" into tFilename
   put cr & textDecode(url ("binfile:" & tFilename), "utf8") after tScript
 
   _extractDocs tFilename, tScript, tContent, tHandlerLinks
 
   put textEncode(tHandlerLinks & cr & cr & "<br>" & cr & cr & tContent, "utf8") into URL("binfile:" & pDocFolder & "/SQL Yoga API.md")
 
+  ##########
   # SQL Yoga Development
+  ##########
   put pRootFolder & "/sqlyoga_development.livecodescript" into tFilename
   put textDecode(url ("binfile:" & tFilename), "utf8") into tScript
 

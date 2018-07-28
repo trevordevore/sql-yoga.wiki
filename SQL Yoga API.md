@@ -12,122 +12,124 @@
 >
 - [dbconn_exists](#dbconn_exists)
 - [dbconn_get](#dbconn_get)
+- [dbconn_getArrays](#dbconn_getArrays)
 - [dbconn_getBooleanValue](#dbconn_getBooleanValue)
 - [dbconn_getVendor](#dbconn_getVendor)
-- [dbconn_lastInsertedID](#dbconn_lastInsertedID)
 >
+- [dbconn_lastInsertedID](#dbconn_lastInsertedID)
 - [dbconn_openCursor](#dbconn_openCursor)
 - [dbconn_retrieveQueryAsArray](#dbconn_retrieveQueryAsArray)
 - [dbconn_retrieveQueryAsData](#dbconn_retrieveQueryAsData)
 - [dbconn_rollbackTransaction](#dbconn_rollbackTransaction)
-- [dbconn_set](#dbconn_set)
 >
+- [dbconn_set](#dbconn_set)
 - [dbconn_setVendor](#dbconn_setVendor)
 - [dbobject_createConnectionArray](#dbobject_createConnectionArray)
 - [dbobject_createFromArray](#dbobject_createFromArray)
 - [dbobject_createFromFile](#dbobject_createFromFile)
-- [dbobject_createFromObject](#dbobject_createFromObject)
 >
+- [dbobject_createFromObject](#dbobject_createFromObject)
 - [dbobject_createObject](#dbobject_createObject)
 - [dbobject_deleteConnection](#dbobject_deleteConnection)
 - [dbobject_deleteObject](#dbobject_deleteObject)
 - [dbobject_deleteQueryTemplate](#dbobject_deleteQueryTemplate)
-- [dbobject_exists](#dbobject_exists)
 >
+- [dbobject_exists](#dbobject_exists)
 - [dbobject_get](#dbobject_get)
 - [dbobject_getArray](#dbobject_getArray)
 - [dbobject_getArrays](#dbobject_getArrays)
 - [dbobject_getConnection](#dbobject_getConnection)
-- [dbobject_getQueryTemplate](#dbobject_getQueryTemplate)
 >
+- [dbobject_getQueryTemplate](#dbobject_getQueryTemplate)
 - [dbobject_initialize](#dbobject_initialize)
 - [dbobject_reloadSchema](#dbobject_reloadSchema)
 - [dbobject_save](#dbobject_save)
 - [dbobject_set](#dbobject_set)
-- [dbschema_get](#dbschema_get)
 >
+- [dbschema_get](#dbschema_get)
 - [dbschema_migrateToVersion](#dbschema_migrateToVersion)
 - [dbschema_processMigrationArray](#dbschema_processMigrationArray)
 - [dbschema_processMigrationFile](#dbschema_processMigrationFile)
 - [dbschema_reset](#dbschema_reset)
-- [dbschema_tableExists](#dbschema_tableExists)
 >
+- [dbschema_tableExists](#dbschema_tableExists)
 - [dbschema_tableGet](#dbschema_tableGet)
 - [sqlquery_addCondition](#sqlquery_addCondition)
 - [sqlquery_addScope](#sqlquery_addScope)
 - [sqlquery_close](#sqlquery_close)
-- [sqlquery_convertToArray](#sqlquery_convertToArray)
 >
+- [sqlquery_convertToArray](#sqlquery_convertToArray)
 - [sqlquery_convertToRecords](#sqlquery_convertToRecords)
 - [sqlquery_create](#sqlquery_create)
 - [sqlquery_createObject](#sqlquery_createObject)
 - [sqlquery_currentRowToArray](#sqlquery_currentRowToArray)
-- [sqlquery_delete](#sqlquery_delete)
 >
+- [sqlquery_delete](#sqlquery_delete)
 - [sqlquery_get](#sqlquery_get)
 - [sqlquery_moveToFirstRecord](#sqlquery_moveToFirstRecord)
 - [sqlquery_moveToLastRecord](#sqlquery_moveToLastRecord)
 - [sqlquery_moveToNextRecord](#sqlquery_moveToNextRecord)
-- [sqlquery_moveToPreviousRecord](#sqlquery_moveToPreviousRecord)
 >
+- [sqlquery_moveToPreviousRecord](#sqlquery_moveToPreviousRecord)
 - [sqlquery_moveToRecord](#sqlquery_moveToRecord)
 - [sqlquery_retrieve](#sqlquery_retrieve)
 - [sqlquery_retrieveAsArray](#sqlquery_retrieveAsArray)
 - [sqlquery_retrieveAsData](#sqlquery_retrieveAsData)
-- [sqlquery_retrieveAsRecords](#sqlquery_retrieveAsRecords)
 >
+- [sqlquery_retrieveAsRecords](#sqlquery_retrieveAsRecords)
 - [sqlquery_set](#sqlquery_set)
 - [sqlquery_setConditionsFromUserSearchString](#sqlquery_setConditionsFromUserSearchString)
 - [sqlquery_update](#sqlquery_update)
 - [sqlquerytmpl_createObject](#sqlquerytmpl_createObject)
-- [sqlquerytmpl_deleteObject](#sqlquerytmpl_deleteObject)
 >
+- [sqlquerytmpl_deleteObject](#sqlquerytmpl_deleteObject)
 - [sqlquerytmpl_get](#sqlquerytmpl_get)
 - [sqlquerytmpl_set](#sqlquerytmpl_set)
 - [sqlrecord_columnPassesThru](#sqlrecord_columnPassesThru)
 - [sqlrecord_create](#sqlrecord_create)
-- [sqlrecord_createObject](#sqlrecord_createObject)
 >
+- [sqlrecord_createObject](#sqlrecord_createObject)
 - [sqlrecord_delete](#sqlrecord_delete)
 - [sqlrecord_find](#sqlrecord_find)
 - [sqlrecord_get](#sqlrecord_get)
 - [sqlrecord_getRelated](#sqlrecord_getRelated)
-- [sqlrecord_link](#sqlrecord_link)
 >
+- [sqlrecord_link](#sqlrecord_link)
 - [sqlrecord_set](#sqlrecord_set)
 - [sqlrecord_unlink](#sqlrecord_unlink)
 - [sqlrecord_update](#sqlrecord_update)
 - [sqlyoga_addToArray](#sqlyoga_addToArray)
-- [sqlyoga_array](#sqlyoga_array)
 >
+- [sqlyoga_array](#sqlyoga_array)
 - [sqlyoga_arrayPush](#sqlyoga_arrayPush)
 - [sqlyoga_escapeString](#sqlyoga_escapeString)
 - [sqlyoga_getDatabases](#sqlyoga_getDatabases)
 - [sqlyoga_getDefaultDatabase](#sqlyoga_getDefaultDatabase)
-- [sqlyoga_lastInsertIDQuery](#sqlyoga_lastInsertIDQuery)
 >
+- [sqlyoga_lastInsertIDQuery](#sqlyoga_lastInsertIDQuery)
 - [sqlyoga_setDefaultDatabase](#sqlyoga_setDefaultDatabase)
 - [sqlyoga_splitUserSearchString](#sqlyoga_splitUserSearchString)
 - [sqlyoga_version](#sqlyoga_version)
 - [tableobj_createObject](#tableobj_createObject)
-- [tableobj_deleteObject](#tableobj_deleteObject)
 >
+- [tableobj_deleteObject](#tableobj_deleteObject)
 - [tableobj_get](#tableobj_get)
 - [tableobj_getScope](#tableobj_getScope)
 - [tableobj_set](#tableobj_set)
 - [tableobjects_get](#tableobjects_get)
-- [tableobjects_getRelationship](#tableobjects_getRelationship)
 >
+- [tableobjects_getRelationship](#tableobjects_getRelationship)
 - [tableobjects_getTable](#tableobjects_getTable)
 - [tableobjects_tableExists](#tableobjects_tableExists)
 - [tblrelation_createObject](#tblrelation_createObject)
 - [tblrelation_deleteObject](#tblrelation_deleteObject)
-- [tblrelation_get](#tblrelation_get)
 >
+- [tblrelation_get](#tblrelation_get)
 - [tblrelation_set](#tblrelation_set)
 - [tblscope_createObject](#tblscope_createObject)
 - [tblscope_deleteObject](#tblscope_deleteObject)
 - [tblscope_get](#tblscope_get)
+>
 - [tblscope_set](#tblscope_set)
 
 <br>
@@ -138,34 +140,37 @@
 
 **Syntax**: `dbconn_beginTransaction <pParamsA>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Begins a transaction in the database connection.
-*
-* \param pParamsA Not implemented. Included for possible future use.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* After calling this command no changes you make to the database will be saved until you call dbconn_commitTransaction. You can
-* cancel any changes you made to the database by calling dbconn_rollbackTransaction rather than dbconn_commitTransaction.
-*
-* ## Start a transaction in the database.
-* dbconn_beginTransaction
-*
-* Modify database, checking for errors along the way.
-*
-* ## If nothing went wrong then commit the changes you made.
-* if theError is empty then
-*    dbconn_commitTransaction
-* else
-* ## Something went wrong, rollback to state database was in before calling dbconn_beginTransaction.
-*    dbconn_rollbackTransaction
-* end if
-*
-* \package Database Connection
-*
-* \return Error message
-*
-* \seealso dbconn_commitTransaction, dbconn_rollbackTransaction
+**Summary**: Begins a transaction in the database connection.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pParamsA` |  Not implemented. Included for possible future use.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+After calling this command no changes you make to the database will be saved until you call `dbconn_commitTransaction`. You can
+cancel any changes you made to the database by calling `dbconn_rollbackTransaction` rather than `dbconn_commitTransaction`.
+
+```
+## Start a transaction in the database.
+dbconn_beginTransaction
+
+# Modify database, checking for errors along the way.
+
+## If nothing went wrong then commit the changes you made.
+if tError is empty then
+  dbconn_commitTransaction
+else
+  ## Something went wrong, rollback to state database was in before calling dbconn_beginTransaction.
+  dbconn_rollbackTransaction
+end if
+```
 
 <br>
 
@@ -175,16 +180,17 @@
 
 **Syntax**: `dbconn_closeCursor <pCursor>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Closes a cursor associated with a connection.
-*
-* \param  pCursor Cursor id.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Error message
+**Summary**: Closes a cursor associated with a connection.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pCursor` |  Cursor id.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -194,18 +200,17 @@
 
 **Syntax**: `dbconn_commitTransaction <pParamsA>,<pConnName>,<pDBKey>`
 
-**Summary**: * Commits a transaction in the database connection.
-*
-* \param pParamsA Not implemented. Included for possible future use.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Error message
-*
-* \seealso dbconn_beginTransaction
+**Summary**: Commits a transaction in the database connection.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pParamsA` |  Not implemented. Included for possible future use.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -215,18 +220,14 @@
 
 **Syntax**: `dbconn_connect <pConnName>,<pDBKey>`
 
-**Summary**: * \brief Connects to a database using the Connection Objects connection settings.
-*
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* SQL Yoga will connect to a database if necessary whenever it tries to execute a query. This handler can be used \
-      * if you need to connect before using a SQL Yoga API call that automatically connects.
-*
-* \package Database Connection
-*
-* \return Returns empty. Connection id in 'it'. Any errors will be thrown: sqlyoga_connection_err,ERROR
+**Summary**: Connects to a database using the Connection Objects connection settings.
 
+**Returns**: Returns empty. Connection id in `it`. Any errors will be thrown: `sqlyoga_connection_err,ERROR`
+
+**Description**:
+
+SQL Yoga will connect to a database if necessary whenever it tries to execute a query. This handler can be used
+if you need to connect before using a SQL Yoga API call that automatically connects.
 
 <br>
 
@@ -236,24 +237,29 @@
 
 **Syntax**: `dbconn_createObject <pName>,<pAdaptor>,<pType>,<pDBKey>`
 
-**Summary**: * \brief Creates a Database Connection for a Database.
-*
-* \param pName The Database Connection name. You will use this name whenever you refer to the connection in the API.
-* \param pAdaptor The adaptor to use to connect to the database that the connection is associated with: \
-      *                           mysql, odbc, postgresql, sqlite, valentina.
-* \param pType The type of database you are connecting to. Only required for ODBC.
-* \param [pDBKey] Database Object to associate connection with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* SQL Yoga allows you to have multiple database connections. \
-      * You can define one database connection for your development environment and another \
-      * for distribution. Changing which connection SQL Yoga uses for a Database Object is \
-      * as simple as:
-* <pre>dbobject_setprop "default connection", "development"</pre>
-*
-* \package Database Connection
-*
-* \return Error message
+**Summary**: Creates a Database Connection for a Database.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pName` |  The Database Connection name. You will use this name whenever you refer to the connection in the API. |
+| `pAdaptor` |  The adaptor to use to connect to the database that the connection is associated with: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
+| `pType` |  The type of database you are connecting to. Only required for ODBC.
+[pDBKey]: Database Object to associate connection with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+SQL Yoga allows you to have multiple database connections.
+You can define one database connection for your development environment and anotherf
+for distribution. Changing which connection SQL Yoga uses for a Database Object is
+as simple as:
+
+```
+dbobject_setprop "default connection", "development"
+```
 
 <br>
 
@@ -263,18 +269,21 @@
 
 **Syntax**: `dbconn_deleteObject <pConnName>,<pDBKey>`
 
-**Summary**: * \brief Deletes a Database Connection from a Database.
-*
-* \param pConnName The name of a Connection.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* If the connection you are deleting is the default connection then SQL Yoga will assign \
-      * one of your other connections as the default connection if one exists.
-*
-* \package Database Connection
-*
-* \return empty
+**Summary**: Deletes a Database Connection from a Database.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnName` |  The name of a Connection.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+If the connection you are deleting is the default connection then SQL Yoga will assign
+one of your other connections as the default connection if one exists.
 
 <br>
 
@@ -284,15 +293,9 @@
 
 **Syntax**: `dbconn_disconnect <pConnName>,<pDBKey>`
 
-**Summary**: * \brief Disconnects from a database connection.
-*
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Error message
+**Summary**: Disconnects from a database connection.
 
+**Returns**: Error message
 
 <br>
 
@@ -302,14 +305,15 @@
 
 **Syntax**: `dbconn_escapeString(<pString>,<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Escapses a string using the appropriate characters for the type of the database connection.
-*
-* \param pString The string to escape.
-*
-* \package Database Connection
-*
-* \return Escaped string
+**Summary**: Escapses a string using the appropriate characters for the type of the database connection.
 
+**Returns**: Escaped string
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pString` |  The string to escape. |
 
 <br>
 
@@ -328,8 +332,8 @@
 | Name | Description |
 |:---- |:----------- |
 | `pSQL` |  SQL query to execute.
-[pConnName]: The name of a Database Connection. The default is the "default connection" for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). |
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -339,17 +343,18 @@
 
 **Syntax**: `dbconn_executeWBindings <pSQL>,<pBindingsA>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Executes a SQL query using pValuesA as the binding array.
-*
-* \param  pSQL SQL to execute.  Use placeholders (:1,:2) for binding.
-* \param  pBindingsA Array of values to bind.  Keyed using integers.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Returns empty. Affected rows in 'it'. Any errors will be thrown: sqlyoga_executesql_err,ERROR
+**Summary**: Executes a SQL query using pValuesA as the binding array.
 
+**Returns**: Returns empty. Affected rows in `it`. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSQL` |  SQL to execute.  Use placeholders (`:1`, `:2`) for binding. |
+| `pBindingsA` |  Array of values to bind.  Keyed using integers.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -359,15 +364,16 @@
 
 **Syntax**: `dbconn_exists(<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Checks as to whether or not a Connection Object exists.
-*
-* \param pConnName The name of a Connection.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return empty
+**Summary**: Checks as to whether or not a Connection Object exists.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnName` |  The name of a Connection.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -377,60 +383,54 @@
 
 **Syntax**: `dbconn_get(<pProp>,<pConnName>,<pDBKey>)`
 
-**Summary**: *\brief Retrieves properties of a Database Connection Object.
-*
-* \param pProp The property to get.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* <b>Properties:</b>
-*
-* <b>adaptor</b>: The adaptor that the database uses (mysql, sqlite, odbc, etc.).
-*
-* <b>connection id</b>: The current RevDB connection id (or V4REV database reference if using Valentina). If you need to call any RevDB or native Valentina calls directly then you will need this value.
-*
-* <b>database</b>: The name of the Database Object that the connection is associated with.
-*
-* <b>database name</b>: The name of the database on the server. For sqlite this and the 'file' property are synonymous.
-*
-* <b>dsn</b>: The DSN you would like to connect to. Used with ODBC and maps to the "host" property.
-*
-* <b>file</b>: For SQLite databases this is the path to the database file on disk. Synonymous with 'database name'.
-*
-* <b>host</b>: The host for your database.
-*
-* <b>last error</b>: The last error reported for this database connection. An error can occur when connection to, disconnecting from or querying the database.
-*
-* <b>last executed sql</b>: The last SQL statement that was executed using this database connection.
-*
-* <b>last insert[ed] id</b>: When working with database tables that have auto incrementing primary key fields this will return the value used when creating the last record.
-*
-* <b>log field</b>: The field where all SQL statements that are executed are logged.
-*
-* <b>log file</b>: The file where all SQL statements that are executed are logged.
-*
-* <b>open transactions</b>: The number of transactions that have been opened using dbconn_beginTransaction but not yet closed using dbconn_commitTransaction or dbconn_rollbackTransaction.
-*
-* <b>port</b>: Port to connect to the database over. Default values for each platform are implied.
-*
-* <b>quote identifiers</b>: If true then SQL Yoga adds quotes around every table/field name in queries. Default is false.
-*
-* <b>quotes</b>: The left and right strings used to quote table and field names for the database associated with a connection. \
-      *              An array is returned with two keys - "left" and "right".
-*
-* <b>type</b>: The type of database that this connection is associated with. For most database types this is the same as the adaptor property. \
-      *                       For ODBC it is the type of database that is being connected to through ODBC.
-*
-* <b>use ssl</b>: Whether or not the connection uses SSL to connect to the database.
-*
-* <b>valentina client connection id</b>: The id representing the connection with the server when running in client/server mode.
-*
-* <b>version</b>: The version of the database engine connected to.
-*
-* \package Database Connection
-*
-* \return value
+**Summary**: Retrieves properties of a Database Connection Object.
 
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  The property to get.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `adaptor` | The adaptor to use to connect to the database: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
+| `connection id` | The current RevDB connection id (or V4REV database reference if using Valentina). If you need to call any RevDB or native Valentina calls directly then you will need this value. |
+| `database` | The name of the Database Object that the connection is associated with. |
+| `database name` | The name of the database on the server. For sqlite this and the 'file' property are synonymous. |
+| `dsn` | The DSN you would like to connect to. Used with ODBC and maps to the "host" property. |
+| `file` | For SQLite databases this is the path to the database file on disk. Synonymous with 'database name'. |
+| `host` | The host for your database. |
+| `last error` | The last error reported for this database connection. An error can occur when connection to, disconnecting from or querying the database. |
+| `last executed sql` | The last SQL statement that was executed using this database connection. |
+| `last insert[ed] id` | When working with database tables that have auto incrementing primary key fields this will return the value used when creating the last record. |
+| `log field` | The field where all SQL statements that are executed are logged. |
+| `log file` | The file where all SQL statements that are executed are logged. |
+| `open transactions` | The number of transactions that have been opened using `dbconn_beginTransaction` but not yet closed using `dbconn_commitTransaction` or `dbconn_rollbackTransaction`. |
+| `port` | Port to connect to the database over. Default values for each platform are implied. |
+| `quote identifiers` | If true then SQL Yoga adds quotes around every table/field name in queries. Default is false. |
+| `quotes` | The left and right strings used to quote table and field names for the database associated with a connection. An array is returned with two keys - `left` and `right`. |
+| `type` | The type of database that this connection is associated with. For most database types this is the same as the adaptor property. For ODBC it is the type of database that is being connected to through ODBC. |
+| `use ssl` | Whether or not the connection uses SSL to connect to the database. |
+| `valentina client connection id` | The id representing the connection with the server when running in client/server mode. |
+| `version` | The version of the database engine connected to. |
+
+<br>
+
+## <a name="dbconn_getArrays"></a>dbconn_getArrays
+
+**Type**: function
+
+**Syntax**: `dbconn_getArrays()`
+
+**Summary**: Returns an array of all currently configured connections.
+
+**Returns**: Array
 
 <br>
 
@@ -440,16 +440,9 @@
 
 **Syntax**: `dbconn_getBooleanValue(<pBoolean>,<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Returns the representation of true/false for the database associated with the database connection.
-*
-* |param [pBoolean] true or false
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return string
+**Summary**: Returns the representation of true/false for the database associated with the database connection.
 
+**Returns**: string
 
 <br>
 
@@ -459,21 +452,22 @@
 
 **Syntax**: `dbconn_getVendor(<pVendor>,<pProp>,<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Gets vendor specific connection settings.
-*
-* \param pVendor Name of vendor to get property for: mysql, odbc, postgresql, sqlite, valentina.
-* \param pProp Property to get.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* See dbconn_setVendor for list of properties.
-*
-* \package Database Connection
-*
-* \return value
-*
-* \seealso dbconn_setVendor
+**Summary**: Gets vendor specific connection settings.
 
+**Returns**: Mixed
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pVendor` |  Name of vendor to get property for: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
+| `pProp` |  Property to get.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+See dbconn_setVendor for list of properties.
 
 <br>
 
@@ -483,15 +477,9 @@
 
 **Syntax**: `dbconn_lastInsertedID <pConnName>,<pDBKey>`
 
-**Summary**: * \brief Returns the last inserted record id for a database.
-*
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return integer
+**Summary**: Returns the last inserted record id for a database.
 
+**Returns**: integer
 
 <br>
 
@@ -501,22 +489,25 @@
 
 **Syntax**: `dbconn_openCursor <pSQL>,<pBindingsA>,<pVendorParamsA>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Executes a query and opens a database cursor that you can use to interact with the database.
-*
-* \param  pSQL SQL to execute.
-* \param  pBindingsA Array of bindings to use with sql.
-* \param  pVendorParamsA Array of parameters to use for executing the query. Valentina: location, lock type, direction.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* This command will try to reconnect to the database 1 time when certain error messages are returned from the RevDB driver.
-* For MySQL this occurs when the error is 'MySQL server has gone away'. For SQLite this occurs \
-      * when the driver returns an error with 'the database file is locked' or 'some kind of disk i/o error occurred'.
-*
-* \package Database Connection
-*
-* \return Returns empty. Cursor id in 'it'. Any errors will be thrown: sqlyoga_executesql_err,ERROR
+**Summary**: Executes a query and opens a database cursor that you can use to interact with the database.
 
+**Returns**: Returns empty. Cursor id in `it`. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSQL` |  SQL to execute. |
+| `pBindingsA` |  Array of bindings to use with sql. |
+| `pVendorParamsA` |  Array of parameters to use for executing the query. Valentina: location, lock type, direction.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+This command will try to reconnect to the database 1 time when certain error messages are returned from the RevDB driver.
+For MySQL this occurs when the error is 'MySQL server has gone away'. For SQLite this occurs
+when the driver returns an error with 'the database file is locked' or 'some kind of disk i/o error occurred'.
 
 <br>
 
@@ -526,30 +517,35 @@
 
 **Syntax**: `dbconn_retrieveQueryAsArray <pSQL>,<pVendorParamsA>,<pBindingsA>,<xOutArray>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Executes a SQL query against a database connection and returns the results in a numerically indexed array.
-*
-* \param pSQL SQL query to execute.
-* \param pVendorParamsA Array of parameters to use for executing the query. All: report null. Valentina: location, lock type, direction.
-* \param pBindingsA Array of values to bind to pSQL.  Key "1" will replace ":1" in the query, etc. You can pass empty.
-* \param @xOutArray Results will be put into this array. If the array already contains numeric keys then the results will be appended.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* This handler will query a database and convert any returned records into a multi-dimensional array. \
-      * Each row in the database cursor will be represented by a number in the first dimension. Each column\
-* in each row will be contained in the second dimension for that number.
-*
-* Example of what a cursor with 2 columns (name and email) and 2 rows:
-* <pre>theDataA[1]["name"]
-* theDataA[1]["email"]
-* theDataA[2]["name"]
-* theDataA[2]["email"]
-*</pre>
-*
-* \package Database Connection
-*
-* \return Error message
+**Summary**: Executes a SQL query against a database connection and returns the results in a numerically indexed array.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSQL` |  SQL query to execute. |
+| `pVendorParamsA` |  Array of parameters to use for executing the query. All: report null. Valentina: location, lock type, direction. |
+| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty.
+@xOutArray: Results will be put into this array. If the array already contains numeric keys then the results will be appended.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+This handler will query a database and convert any returned records into a multi-dimensional array.
+Each row in the database cursor will be represented by a number in the first dimension. Each column
+in each row will be contained in the second dimension for that number.
+
+Example of what a cursor with 2 columns (name and email) and 2 rows:
+
+```
+theDataA[1]["name"]
+theDataA[1]["email"]
+theDataA[2]["name"]
+theDataA[2]["email"]
+```
 
 <br>
 
@@ -559,20 +555,21 @@
 
 **Syntax**: `dbconn_retrieveQueryAsData <pSQL>,<pBindingsA>,<xOutData>,<pColDel>,<pRowDel>,<pConnName>,<pDBKey>`
 
-**Summary**: * \brief Executes a SQL query against a database connection and returns the result as data from the selected columns (no cursor).
-*
-* \param  pSQL SQL query to execute.
-* \param pBindingsA Array of values to bind to pSQL.  Key "1" will replace ":1" in the query, etc. You can pass empty.
-* \param[out] @xOutData Upon completion the data returned will be in this parameter.
-* \param [pColDel] Character to delimit columns in the returned text. Default is the default value for revDataFromQuery (tab character).
-* \param [pRowDel] Character to delimit rows in the returned text. Default is the default value for revDataFromQuery (return character).
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Empty. Any errors will be thrown: sqlyoga_executesql_err,ERROR
+**Summary**: Executes a SQL query against a database connection and returns the result as data from the selected columns (no cursor).
 
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pSQL` |  SQL query to execute. |
+| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty.
+@xOutData: Upon completion the data returned will be in this parameter.
+[pColDel]: Character to delimit columns in the returned text. Default is the default value for `revDataFromQuery` (tab character).
+[pRowDel]: Character to delimit rows in the returned text. Default is the default value for `revDataFromQuery` (return character).
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -582,18 +579,17 @@
 
 **Syntax**: `dbconn_rollbackTransaction <pParamsA>,<pConnName>,<pDBKey>`
 
-**Summary**: * Rolls back a transaction in the database connection.
-*
-* \param pParamsA Not implemented. Included for possible future use.
-* \param [pConnName] The name of a Database Connection. The default is the "default connection" for the Database Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database Connection
-*
-* \return Error message
-*
-* \seealso dbconn_beginTransaction
+**Summary**: Rolls back a transaction in the database connection.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pParamsA` |  Not implemented. Included for possible future use.
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -613,27 +609,10 @@
 |:---- |:----------- |
 | `pProp` |  The property of the Connection to set. |
 | `pValue` |  The value to set the property to.
-[pConnName]: The name of a Database Connection. The default is the "default connection" for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). |
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
-
-| Property | Description |
-| -------- |:----------- |
-| `adaptor` | The adaptor to use to connect to the database: mysql, odbc, postgresql, sqlite, valentina. |
-| `dsn` | The DSN you would like to connect to. Used with ODBC and maps to the "host" property. |
-| `database name` | The name of the database on the server. For sqlite this and the 'file' property are synonymous. |
-| `file` | For SQLite databases this is the path to the database file on disk. Synonymous with 'database name'. |
-| `host` | The host for your database. |
-| `last executed sql` | The last SQL statement that was executed using this database connection. |
-| `log field` | A reference to a field where all SQL statements that are executed will be logged. For debugging purposes. |
-| `log file` | A file path where all SQL statements that are executed will be logged. For debugging purposes. |
-| `password` | Password required to connect to the database. |
-| `port` | Port to connect to the database over. Default values for each platform are implied. |
-| `quote identifiers` | Set to true to have SQL Yoga add quotes around every table/field name in queries. Default is false. |
-| `type` | The type of database that this connection is associated with. Only applies if the adaptor is set to "odbc": sql server, mysql, postgresql. |
-| `username` | Username used to connect to the database. |
-| `use ssl` | Set to true to connect to the database using SSL. Currently supported with MySQL and Valentina client. |
 
 ## Examples:
 
@@ -688,11 +667,11 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 | Name | Description |
 |:---- |:----------- |
-| `pVendor` |  Name of vendor to set property for: mysql, odbc, postgresql, sqlite, valentina. |
+| `pVendor` |  Name of vendor to set property for: `mysql`, `odbc`, `postgresql`, `sqlite`, `valentina`. |
 | `pProp` |  Property to set. |
 | `pValue` |  Value to set property to.
-[pConnName]: The name of a Database Connection. The default is the "default connection" for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). |
+[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -739,7 +718,7 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 **Syntax**: `dbobject_createFromArray <pArray>,<pDBKey>`
 
-**Summary**: [Deprecated] Creates a Database Object from database object array that you retrieved using `dbobject_getArray()`.
+**Summary**: Creates a Database Object from database object array that you retrieved using `dbobject_getArray()`.
 
 **Returns**: Error message
 
@@ -752,7 +731,7 @@ dbconn_set "database name", "my database.vdb"</pre>
 
 **Description**:
 
-This handler has been deprecated and has been replaced with YAML configuration files.
+If you are using SQL Yoga with Levure you will not use this command. Levure uses the YAML configuration files.
 
 <br>
 
@@ -762,7 +741,7 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_createFromFile <pFile>,<pDBKey>`
 
-**Summary**: [Deprecated] Creates a Database Object from a file where you have previously stored a Database Object using `dbobject_save`.
+**Summary**: Creates a Database Object from a file where you have previously stored a Database Object using `dbobject_save`.
 
 **Returns**: Error message
 
@@ -775,7 +754,7 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Description**:
 
-This handler has been deprecated and has been replaced with YAML configuration files.
+If you are using SQL Yoga with Levure you will not use this command. Levure uses the YAML configuration files.
 
 <br>
 
@@ -783,9 +762,9 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Type**: command
 
-**Syntax**: `dbobject_createFromObject <pObjectID>`
+**Syntax**: `dbobject_createFromObject <pObjectID>,<pDBKey>`
 
-**Summary**: [Deprecated] Creates a Database Object from an object that you have previously stored a Database Object in using dbobject_save.
+**Summary**: Creates a Database Object from an object that you have previously stored a Database Object in using dbobject_save.
 
 **Returns**: Error message
 
@@ -798,7 +777,7 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Description**:
 
-This handler has been deprecated and has been replaced with YAML configuration files.
+If you are using SQL Yoga with Levure you will not use this command. Levure uses the YAML configuration files.
 
 <br>
 
@@ -808,16 +787,13 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_createObject <pDBKey>`
 
-**Summary**: * \brief Creates a new Database Object.
-*
-* \param [pDBKey] Database Object to create. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* Calling this command will create a new Database Object.
-*
-* \package Database
-*
-* \return Error messsage
+**Summary**: Creates a new Database Object.
 
+**Returns**: Error messsage
+
+**Description**:
+
+Calling this command will create a new Database Object.
 
 <br>
 
@@ -827,15 +803,16 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_deleteConnection <pConnectionA>`
 
-**Summary**: * Deletes a Connection Object from a Database Object.
-*
-* \param pConnectionA The name of the Connection Object or a Connection Object reference array.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applies if pConnectionA is a name and not a reference array.
-*
-* \package Database
-*
-* \return empty
+**Summary**: Deletes a Connection Object from a Database Object.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnectionA` |  The name of the Connection Object or a Connection Object reference array.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pConnectionA is a name and not a reference array. |
 
 <br>
 
@@ -845,14 +822,9 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_deleteObject <pDBKey>`
 
-**Summary**: * \brief Deletes a Database Object.
-*
-* \param [pDBKey] Database Object to delete. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return empty
+**Summary**: Deletes a Database Object.
 
+**Returns**: empty
 
 <br>
 
@@ -862,15 +834,16 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_deleteQueryTemplate <pTemplateA>,<pDBKey>`
 
-**Summary**: * Deletes a SQL Query Template Object from a Database Object.
-*
-* \param pTemplateA The name of the SQL Query Template Object or a SQL Query Template Object reference array.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applies if pTemplateA is a name and not a reference array.
-*
-* \package Database
-*
-* \return empty
+**Summary**: Deletes a SQL Query Template Object from a Database Object.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTemplateA` |  The name of the SQL Query Template Object or a SQL Query Template Object reference array.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTemplateA is a name and not a reference array. |
 
 <br>
 
@@ -880,14 +853,9 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_exists(<pDBKey>)`
 
-**Summary**: * \brief Checks as to whether or not a Database Object exists.
-*
-* \param [pDBKey] Database Object to create. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return empty
+**Summary**: Checks as to whether or not a Database Object exists.
 
+**Returns**: empty
 
 <br>
 
@@ -897,27 +865,26 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_get(<pProperty>,<pDBKey>)`
 
-**Summary**: * \brief Retrieves a Database Object property.
-*
-* \param pProperty Property to get.
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* <b>Properties:</b>
-*
-* <b>connections</b>: A return delimited list of connections in the Database object.
-*
-* <b>default connection</b>: The name of the Connection object that is used by default in all SQL Yoga API calls using the Database object.
-*
-* <b>storage file</b>: The path to the file where dbobject_save will store the Database object.
-*
-* <b>storage object</b>: A reference to the LiveCode control where dbobject_save will store the Database object.
-*
-* <b>storage type</b>: "object" or "file" depending on whether the Database object will be stored in a LiveCode object or a file.
-*
-* \package Database
-*
-* \return Value
+**Summary**: Retrieves a Database Object property.
 
+**Returns**: Value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProperty` |  Property to get.
+[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `connections` | A return delimited list of connections in the Database object. |
+| `default connection` | The name of the Connection object that is used by default in all SQL Yoga API calls using the Database object. |
+| `storage file` | The path to the file where dbobject_save will store the Database object. (Not used in conjuction with Levure.) |
+| `storage object` | A reference to the LiveCode control where dbobject_save will store the Database object. (Not used in conjuction with Levure.) |
+| `storage type` | `object` or `file` depending on whether the Database object will be stored in a LiveCode object or a file. (Not used in conjuction with Levure.) |
 
 <br>
 
@@ -927,14 +894,9 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_getArray(<pDBKey>)`
 
-**Summary**: * \brief Returns the internal array used to represent a Database Object.
-*
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return Array
+**Summary**: Returns the internal array used to represent a Database Object.
 
+**Returns**: Array
 
 <br>
 
@@ -944,12 +906,9 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_getArrays()`
 
-**Summary**: * \brief Returns the internal array that contains all registered database objects.
-*
-* \package Database
-*
-* \return Array
+**Summary**: Returns the internal array that contains all registered database objects.
 
+**Returns**: Array
 
 <br>
 
@@ -959,15 +918,16 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_getConnection(<pConnectionName>,<pDBKey>)`
 
-**Summary**: * Returns a Connection Object reference array for a given connection name.
-*
-* \param pConnectionName The name of the Connection Object.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Database
-*
-* \return Connection Object reference array or empty if one doesn't exist.
+**Summary**: Returns a Connection Object reference array for a given connection name.
 
+**Returns**: Connection Object reference array or empty if one doesn't exist.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnectionName` |  The name of the Connection Object.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -977,14 +937,15 @@ This handler has been deprecated and has been replaced with YAML configuration f
 
 **Syntax**: `dbobject_getQueryTemplate(<pTemplateName>,<pDBKey>)`
 
-**Summary**: * Returns a SQL Query Template Object reference array for a given template name.
-*
-* \param pTemplateName The name of the SQL Query Template Object.
-*
-* \package Database
-*
-* \return SQL Query Template Object refernece array or empty if one doesn't exist.
+**Summary**: Returns a SQL Query Template Object reference array for a given template name.
 
+**Returns**: SQL Query Template Object refernece array or empty if one doesn't exist.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTemplateName` |  The name of the SQL Query Template Object. |
 
 <br>
 
@@ -1065,19 +1026,14 @@ schema:
 
 **Syntax**: `dbobject_reloadSchema <pDBKey>`
 
-**Summary**: * \brief Imports the database schema into the Database object using the default connection for the Database object.
-*
-* \param [pDBKey] The Database object to target. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* Call this handler when you change your database schema and need to tell SQL Yoga about the change.
-* You should call dbobject_save after calling this handler so that the updated schema is saved.
-*
-* \package Database
-*
-* \return Error message
-*
-* \seealso dbobject_save
+**Summary**: Imports the database schema into the Database object using the default connection for the Database object.
 
+**Returns**: Error message
+
+**Description**:
+
+Call this handler when you change your database schema and need to tell SQL Yoga about the change.
+You should call dbobject_save after calling this handler so that the updated schema is saved.
 
 <br>
 
@@ -1087,17 +1043,17 @@ schema:
 
 **Syntax**: `dbobject_save <pDBKey>`
 
-**Summary**: * \brief Saves a Database Object to a LiveCode object or a file depending on what you have configured.
-*
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* If you have set the "storage object" property of a Database Object it will be saved to the LiveCode \
-      * object and the stack the object is a part of will be saved. If you have set the "storage file" property then it will be saved to the file.
-*
-* \package Database
-*
-* \return Error message
+**Summary**: Saves a Database Object to a LiveCode object or a file depending on what you have configured.
 
+**Returns**: Error message
+
+**Description**:
+
+If you have set the "storage object" property of a Database Object it will be saved to the LiveCode
+object and the stack the object is a part of will be saved. If you have set the "storage file" property
+then it will be saved to the file.
+
+If you are using SQL Yoga with Levure you will not use this command. Levure uses the YAML configuration files.
 
 <br>
 
@@ -1107,28 +1063,25 @@ schema:
 
 **Syntax**: `dbobject_set <pProperty>,<pValue>,<pDBKey>`
 
-**Summary**: * \brief Sets a Database Object property.
-*
-* \param pProperty Property to get.
-* \param pValue Value to set property to.
-* \param [pDBKey] Database Object to store created Database Object in. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* <b>Properties:</b>
-*
-* <b>default connection</b>: The name of the connection that the database object should use for querying the database.
-*
-* <b>storage file</b>: The path to the file to store your database object in (as YAML). \
-      *                    This allows the object to persist across sessions by using dbobject_createFromFile.
-*
-* <b>storage object</b>: The long id of the LiveCode control that you would like to save your database object in (as a custom property). \
-      *                       This allows the object to persist across sessions by using dbobject_createFromObject.
-*
-* \package Database
-*
-* \return Error message
-*
-* \seealso dbobject_createFromObject, dbobject_createFromFile
+**Summary**: Sets a Database Object property.
 
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProperty` |  Property to get. |
+| `pValue` |  Value to set property to.
+[pDBKey]: Database Object to store created Database Object in. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `default connection` | The name of the connection that the database object should use for querying the database. |
+| `storage file` | The path to the file to store your database object in. This allows the object to persist across sessions by using `dbobject_createFromFile`. (Not used in conjuction with Levure.) |
+| `storage object` | The long id of the LiveCode control that you would like to save your database object in (as a custom property). This allows the object to persist across sessions by using `dbobject_createFromObject`. (Not used in conjuction with Levure.) |
 
 <br>
 
@@ -1147,7 +1100,7 @@ schema:
 | Name | Description |
 |:---- |:----------- |
 | `pProp` |  Property to retrieve.
-[pDBKey]: Database Object schema is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). |
+[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -1221,18 +1174,9 @@ DEPRECATED
 
 **Syntax**: `dbschema_reset <pDBKey>`
 
-**Summary**: * \brief Clears the internal database schema representation for a Database Object.
-*
-* \param [pDBKey] Database Object schema is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* When SQL Yoga connects to a database it checks to see if the internal database \
-      * schema represenation has been created. If it hasn't then it is. You can reset the \
-      * schema in order to have SQL Yoga regenerate it the next time a connection is made.
-*
-* \package Schema
-*
-* \return empty
+**Summary**: Clears the internal database schema representation for a Database Object.
 
+**Returns**: empty
 
 <br>
 
@@ -1242,15 +1186,18 @@ DEPRECATED
 
 **Syntax**: `dbschema_tableExists(<pTable>,<pDBKey>)`
 
-**Summary**: * \brief Returns true if the table exists in the internal database schema.
-*
-* \param pTable The name of the table
-* \param [pDBKey] Database Object schema is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Schema
-*
-* \return List (CR delimited)
+**Summary**: Returns true if the table exists in the internal database schema.
 
+**Returns**: List (CR delimited)
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTable` |  The name of the table
+[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
+*
+* \package Schema |
 
 <br>
 
@@ -1260,15 +1207,18 @@ DEPRECATED
 
 **Syntax**: `dbschema_tableGet(<pTable>,<pProperty>,<pDBKey>)`
 
-**Summary**: * \brief Retreives the array that represents a table in the internal database schema .
-*
-* \param pTable The name of the table
-* \param [pDBKey] Database Object schema is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Schema
-*
-* \return Array
+**Summary**: Retreives the array that represents a table in the internal database schema .
 
+**Returns**: Array
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTable` |  The name of the table
+[pDBKey]: Database Object schema is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
+*
+* \package Schema |
 
 <br>
 
@@ -1341,14 +1291,9 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Syntax**: `sqlquery_close <xQueryA>`
 
-**Summary**: * \brief Closes an open database cursor associated with a SQL Query Object.
-*
-* \param @xQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return Error message
+**Summary**: Closes an open database cursor associated with a SQL Query Object.
 
+**Returns**: Error message
 
 <br>
 
@@ -1358,16 +1303,19 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Syntax**: `sqlquery_convertToArray <pQueryA>,<xOutArray>`
 
-**Summary**: * \brief Converts a SQL Object's open database cursor into an array.
-*
-* \param pQueryA A SQL Query Object array.
+**Summary**: Converts a SQL Object's open database cursor into an array.
+
+**Returns**: Error message.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array.
 * \param[out] @xOutArray Upon completion holds a numerically indexed array. The keys are column names and values are column values. \
       *                    If xOutArray already contains numerical indexes then this command will add the returned records to the end.
 *
-* \package SQL Query
-*
-* \return Error message.
-
+* \package SQL Query |
 
 <br>
 
@@ -1377,32 +1325,9 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Syntax**: `sqlquery_convertToRecords <xQueryA>,<xOutRecordsA>`
 
-**Summary**: * \brief Converts a SQL Object's open database cursor into records.
-*
-* \param @xQueryA A SQL Query Object array.
-* \param[out] @xOutRecordsA Upon completion holds a numerically indexed array. If you pass in an array \
-      *                                             that already has numerical indexes then the array will be added to.
-*
-* When converting a cursor to records any relationships that have been defined will be used to transform the flat \
-      * SQL results into a hierarchy representing defined relationships. Each record will have a "@table" key in the array
-* that contains the name of the table the record represents.
-*
-* An example of a Records array that has a lesson table with step table children.
-* <pre>theRecordsA[1]["@table"] = "lesson"
-* theRecordsA[1]["id"] = "12"
-* theRecordsA[1]["title"] = "my lesson title"
-* theRecordsA[1]["steps"][1]["@table"] = "steps"
-* theRecordsA[1]["steps"][1]["id"] = "36"
-* theRecordsA[1]["steps"][1]["title"] = "My step title"
-* theRecordsA[1]["steps"][2]["@table"] = "steps"
-* theRecordsA[1]["steps"][2]["id"] = "58"
-* theRecordsA[1]["steps"][2]["title"] = "Another step title"
-* </pre>
-*
-* \package SQL Query
-*
-* \return Error message.
+**Summary**: Converts a SQL Object's open database cursor into records.
 
+**Returns**: Error message.
 
 <br>
 
@@ -1414,7 +1339,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Summary**: Creates a record in a table.
 
-**Returns**: Error string in 'the result', number of affected rows in 'it'.
+**Returns**: Error string in 'the result', number of affected rows in `it`.
 
 **Parameters**:
 
@@ -1442,19 +1367,22 @@ put the result into theError
 
 **Syntax**: `sqlquery_createObject(<pTemplateOrTableName>,<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Creates a SQL Query Object from a SQL Query Template or a table.
-*
-* \param pTemplateOrTableName The name of a SQL Query Template or table in your database.
-* \param [pConnName] Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-* \param [pDBKey] The name of the database object to attach the SQL Record object to. Default is name returned by sqlyoga_getDefaultDatabase().
+**Summary**: Creates a SQL Query Object from a SQL Query Template or a table.
+
+**Returns**: SQL Query Object array
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTemplateOrTableName` |  The name of a SQL Query Template or table in your database.
+[pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
+[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`.
 *
 * The returned array represents the SQL query. You should not modify this array yourself but rather use
 * the SQL Query Object API to get and set properties.
 *
-* \package SQL Query
-*
-* \return SQL Query Object array
-
+* \package SQL Query |
 
 <br>
 
@@ -1464,15 +1392,18 @@ put the result into theError
 
 **Syntax**: `sqlquery_currentRowToArray <pQueryA>,<xOutArrayA>`
 
-**Summary**: * \brief Converts the current row of the SQL Query Object cursor to an array.
-*
-* \param pQueryA A SQL Query Object array.
+**Summary**: Converts the current row of the SQL Query Object cursor to an array.
+
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array.
 * \param[out] @xOutArrayA Upon completion this will hold row values. The keys are column names and values are column values.
 *
-* \package SQL Query
-*
-* \return empty
-
+* \package SQL Query |
 
 <br>
 
@@ -1482,14 +1413,17 @@ put the result into theError
 
 **Syntax**: `sqlquery_delete <pQueryA>`
 
-**Summary**: * \brief Executes a DELETE query using the "where clause" of the SQL Query Object.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return Error message in 'the result', affected rows in 'it'
+**Summary**: Executes a DELETE query using the "where clause" of the SQL Query Object.
 
+**Returns**: Error message in 'the result', affected rows in `it`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
+*
+* \package SQL Query |
 
 <br>
 
@@ -1553,16 +1487,17 @@ put the result into theError
 
 **Syntax**: `sqlquery_moveToFirstRecord <pQueryA>`
 
-**Summary**: * \brief Navigates to the first record in a SQL Query Object's database cursor.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return true/false
-*
-* \seealso sqlquery_retrieve
+**Summary**: Navigates to the first record in a SQL Query Object's database cursor.
 
+**Returns**: true/false
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
+*
+* \package SQL Query |
 
 <br>
 
@@ -1572,16 +1507,17 @@ put the result into theError
 
 **Syntax**: `sqlquery_moveToLastRecord <pQueryA>`
 
-**Summary**: * \brief Navigates to the last record in a SQL Query Object's database cursor.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return true/false
-*
-* \seealso sqlquery_retrieve
+**Summary**: Navigates to the last record in a SQL Query Object's database cursor.
 
+**Returns**: true/false
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
+*
+* \package SQL Query |
 
 <br>
 
@@ -1591,16 +1527,17 @@ put the result into theError
 
 **Syntax**: `sqlquery_moveToNextRecord <pQueryA>`
 
-**Summary**: * \brief Navigates to the next record in a SQL Query Object's database cursor.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return true/false
-*
-* \seealso sqlquery_retrieve
+**Summary**: Navigates to the next record in a SQL Query Object's database cursor.
 
+**Returns**: true/false
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
+*
+* \package SQL Query |
 
 <br>
 
@@ -1610,16 +1547,17 @@ put the result into theError
 
 **Syntax**: `sqlquery_moveToPreviousRecord <pQueryA>`
 
-**Summary**: * \brief Navigates to the previous record in a SQL Query Object's database cursor.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* \package SQL Query
-*
-* \return true/false
-*
-* \seealso sqlquery_retrieve
+**Summary**: Navigates to the previous record in a SQL Query Object's database cursor.
 
+**Returns**: true/false
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
+*
+* \package SQL Query |
 
 <br>
 
@@ -1648,21 +1586,9 @@ put the result into theError
 
 **Syntax**: `sqlquery_retrieve <xQueryA>`
 
-**Summary**: * \brief Opens a database cursor for a SQL Query object.
-*
-* \param @xQueryA A SQL Query Object array as created using sqlquery_createObject().
-*
-* Use this command to open a database cursor after setting the appropriate properties of
-* a SQL Query Object. After opening a cursor you can interact with the cursor using the sqlquery handlers listed below.
-*
-* \package SQL Query
-*
-* \return Error string in 'the result', cursor id in 'it'.
-*
-* \seealso sqlquery_close, sqlquery_convertToArray, sqlquery_convertToArray, \
-      * sqlquery_currentRowToArray, sqlquery_moveToFirstRecord, sqlquery_moveToLastRecord, sqlquery_moveToNextRecord, \
-      * sqlquery_moveToPreviousRecord
+**Summary**: Opens a database cursor for a SQL Query object.
 
+**Returns**: Error string in 'the result', cursor id in `it`.
 
 <br>
 
@@ -1672,9 +1598,15 @@ put the result into theError
 
 **Syntax**: `sqlquery_retrieveAsArray <pQueryA>,<xOutArray>`
 
-**Summary**: * \brief Executes a SQL Query Object query and returns the result as an array.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
+**Summary**: Executes a SQL Query Object query and returns the result as an array.
+
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
 * \param[out] @xOutArray Upon completion holds a numerically indexed array. The keys are column names and values are column values. \
       *                    If xOutArray already contains numerical indexes then this command will add the returned records to the end.
 *
@@ -1689,10 +1621,7 @@ put the result into theError
 * theDataA[2]["email"]
 *</pre>
 *
-* \package SQL Query
-*
-* \return Error message
-
+* \package SQL Query |
 
 <br>
 
@@ -1702,18 +1631,21 @@ put the result into theError
 
 **Syntax**: `sqlquery_retrieveAsData <pQueryA>,<xOutData>`
 
-**Summary**: * \brief Executes a SQL Query Object query and returns the result as data from the selected columns (no cursor).
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
+**Summary**: Executes a SQL Query Object query and returns the result as data from the selected columns (no cursor).
+
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
 * \param[out] @xOutData Upon completion the data returned will be in this parameter.
 *
 * The 'column delimter' and 'row delimiter' properties of the SQL Query Object will be \
       * used to delimit columns and rows.
 *
-* \package SQL Query
-*
-* \return Error message
-
+* \package SQL Query |
 
 <br>
 
@@ -1723,9 +1655,15 @@ put the result into theError
 
 **Syntax**: `sqlquery_retrieveAsRecords <pQueryA>,<xOutRecordsA>`
 
-**Summary**: * \brief Executes a SQL Query Object query and returns the result as a Records array.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
+**Summary**: Executes a SQL Query Object query and returns the result as a Records array.
+
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
 * \param[out] @xOutRecordsA Upon completion holds a numerically indexed array. If you pass in an array \
       *                                             that already has numerical indexes then the array will be added to.
 *
@@ -1745,10 +1683,7 @@ put the result into theError
 * theRecordsA[1]["steps"][2]["title"] = "Another step title"
 * </pre>
 *
-* \package SQL Query
-*
-* \return Error message
-
+* \package SQL Query |
 
 <br>
 
@@ -1877,7 +1812,7 @@ You can see that the WHERE clause searches the name field of the food table for 
 
 **Summary**: Updates a record in a table.
 
-**Returns**: Error string in 'the result', number of affected rows in 'it'.
+**Returns**: Error string in 'the result', number of affected rows in `it`.
 
 **Parameters**:
 
@@ -1916,18 +1851,21 @@ put the result into theError
 
 **Syntax**: `sqlquerytmpl_createObject <pName>,<pDBKey>`
 
-**Summary**: * \brief Creates a SQL Query Template.
-*
-* \param pName The name of the SQL Query Template.
-* \param [pDBKey] Database Object SQL Query Template is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
+**Summary**: Creates a SQL Query Template.
+
+**Returns**: Error message in 'the result', SQL Query Template reference array in `it`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pName` |  The name of the SQL Query Template.
+[pDBKey]: Database Object SQL Query Template is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
 *
 * A SQL Query Template allows you to preconfigure settings that can be used to create new \
       * SQL Query Objects.
 *
-* \package SQL Query Template
-*
-* \return Error message in 'the result', SQL Query Template reference array in 'it'
-
+* \package SQL Query Template |
 
 <br>
 
@@ -1937,15 +1875,9 @@ put the result into theError
 
 **Syntax**: `sqlquerytmpl_deleteObject <pTemplateA>,<pDBKey>`
 
-**Summary**: * \brief Deletes a SQL Query Template.
-*
-* \param pName The name of the SQL Query Template or a SQL Query Template reference array.
-* \param [pDBKey] Database Object SQL Query Template is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package SQL Query Template
-*
-* \return empty
+**Summary**: Deletes a SQL Query Template.
 
+**Returns**: empty
 
 <br>
 
@@ -1955,11 +1887,16 @@ put the result into theError
 
 **Syntax**: `sqlquerytmpl_get(<pTemplateA>,<pProp>,<pDBKey>)`
 
-**Summary**: * \brief Retrieves a property for a SQL Query Template.
-*
-* \param TemplateA Name of SQL Query Template or SQL Query Template reference array.
-* \param pProp Property to get value for.
-* \param [pDBKey]
+**Summary**: Retrieves a property for a SQL Query Template.
+
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  Property to get value for.
+[pDBKey]:
 *
 * <b>Properties:</b>
 *
@@ -1999,10 +1936,7 @@ put the result into theError
 *
 * \note You must create a Connection in your Database object before calling this function.
 *
-* \package SQL Query Template
-*
-* \return value
-
+* \package SQL Query Template |
 
 <br>
 
@@ -2012,10 +1946,15 @@ put the result into theError
 
 **Syntax**: `sqlquerytmpl_set <pTemplateA>,<pProp>,<pValue>`
 
-**Summary**: * \brief Sets a SQL Query Template property.
-*
-* \param TemplateA Name of SQL Query Template or SQL Query Template reference array.
-* \param pProp Property to get value for.
+**Summary**: Sets a SQL Query Template property.
+
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  Property to get value for.
 *
 * <b>Properties:</b>
 *
@@ -2043,10 +1982,7 @@ put the result into theError
 *
 * <b>table as</b>:
 *
-* \package SQL Query Template
-*
-* \return value
-
+* \package SQL Query Template |
 
 <br>
 
@@ -2083,7 +2019,7 @@ a particular column.
 
 **Summary**: Creates records in a database using a SQL Record object.
 
-**Returns**: Error message in 'the result', affected rows in 'it'
+**Returns**: Error message in 'the result', affected rows in `it`
 
 **Parameters**:
 
@@ -2116,22 +2052,23 @@ will not be included in the CREATE statement.
 
 **Syntax**: `sqlrecord_createObject(<pTable>,<pConnName>,<pDBKey>)`
 
-**Summary**: * \brief Creates a SQL Record object (represented as an array) for a table with all columns initialized to their default values.
-*
-* \param pTable Name of the table to create the Record array for.
-* \param [pConnName] Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
-* \param [pDBKey] The name of the database object to attach the SQL Record object to. Default is name returned by sqlyoga_getDefaultDatabase().
+**Summary**: Creates a SQL Record object (represented as an array) for a table with all columns initialized to their default values.
+
+**Returns**: Record array
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTable` |  Name of the table to create the Record array for.
+[pConnName]: Name of the connection to attach the SQL Record to. Default is the default connection for the database object.
+[pDBKey]: The name of the database object to attach the SQL Record object to. Default is name returned by `sqlyoga_getDefaultDatabase()`.
 *
 * A SQL Record object represents a table record. An array is used to hold the object values. You should always use sqlrecord_set to
 * update values in this array as there are special keys in the array that get updated when setting values. In addition, \
       * sqlrecord_get/set will throw errors if you try to set the value of a column not in the table which can help catch bugs early on.
 *
-* \package SQL Record
-*
-* \return Record array
-*
-* \seealso sqlrecord_get(), sqlrecord_set
-
+* \package SQL Record |
 
 <br>
 
@@ -2141,29 +2078,9 @@ will not be included in the CREATE statement.
 
 **Syntax**: `sqlrecord_delete <xRecordsA>`
 
-**Summary**: * \brief Deletes records in a database using the Record array(s) passed in.
-*
-* \param @xRecordsA Records array/array of Record arrays (numerically indexed) that has the \
-      primary key column for each record filled in.
-*
-* This command deletes records from the database based on the Record array(s) passed in. \
-      *
-* <pre>## Find lesson record in db with id of 12 and store in theRecordA
-* sqlrecord_find "lessons", 12, theRecordA
-*
-* sqlrecord_delete theRecordA
-* put the result into theError</pre>
-*
-* Delete callbacks in your Table Object definitions will be called and \
-      * broadcasts will be sent to callbacks during this operation.
-*
-* After this handler completes xRecordsA will only contain SQL Record(s) with the "@table" key. \
-      * Other keys will have been removed since the data no longer exists in the database.
-*
-* \package SQL Record
-*
-* \return Error message in 'the result', affected rows in 'it'
+**Summary**: Deletes records in a database using the Record array(s) passed in.
 
+**Returns**: Error message in 'the result', affected rows in `it`
 
 <br>
 
@@ -2257,20 +2174,22 @@ end lessons_getShortDescription
 
 **Syntax**: `sqlrecord_getRelated <xRecordsA>,<pTable>`
 
-**Summary**: * \brief Retrieves records from a table related to the Record object's table.
-*
-* \param @xRecordsA Record array that you want to get the property for.
-* \param pTable The table whose related records should be retrieved.
+**Summary**: Retrieves records from a table related to the Record object's table.
+
+**Returns**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTable` |  The table whose related records should be retrieved.
 *
 * All records in pTable related to the record stored in xRecordsA will be retrieved \
       * from the database and stored in xRecordsA[TABLE_NAME]. \
       * Note that xRecordsA can be a numerically indexed array of Record arrays if you want \
       * to retrieve related records for many records at once.
 *
-* \package SQL Record
-*
-* \return Error message
-
+* \package SQL Record |
 
 <br>
 
@@ -2280,28 +2199,9 @@ end lessons_getShortDescription
 
 **Syntax**: `sqlrecord_link <xRecord1A>,<xRecord2A>`
 
-**Summary**: * \brief Links two records represented by xRecord1A and xRecord2A together in the database.
-*
-* \param @xRecord1A The primary Record array.
-* \param @xRecord2A The Record array that should be linked to xRecord1A.
-*
-* This handler will link two records together if you have defined a relationship between \
-      * the two tables. You just need to fill in the column keys for each record that are
-* needed to uniquely identify them.
-*
-* <pre>put sqlrecord_createObject("lessons") into theLessonA
-* sqlrecord_set theLessonA, "id", 2
-*
-* put sqlrecord_createObject("steps") into theStepA
-* sqlrecord_set theStepA, "id", 15
-*
-* sqlrecord_link theLessonA, theStepA
-* </pre>
-*
-* \package SQL Record
-*
-* \return Error message
+**Summary**: Links two records represented by xRecord1A and xRecord2A together in the database.
 
+**Returns**: Error message
 
 <br>
 
@@ -2358,28 +2258,9 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlrecord_unlink <xRecord1A>,<xRecord2A>`
 
-**Summary**: * \brief Unlinks the two records represented by xRecord1A and xRecord2A in the database.
-*
-* \param @xRecord1A The primary Record array.
-* \param @xRecord2A The Record array that should be unlinked from xRecord1A.
-*
-* This handler will unlink two records from each other if you have defined a relationship between \
-      * the two tables. You just need to fill in the column keys for each record that are
-* needed to uniquely identify them.
-*
-* <pre>put sqlrecord_createObject("lessons") into theLessonA
-* sqlrecord_set theLessonA, "id", 2
-*
-* put sqlrecord_createObject("steps") into theStepA
-* sqlrecord_set theStepA, "id", 15
-*
-* sqlrecord_unlink theLessonA, theStepA
-* </pre>
-*
-* \package SQL Record
-*
-* \return Error message
+**Summary**: Unlinks the two records represented by xRecord1A and xRecord2A in the database.
 
+**Returns**: Error message
 
 <br>
 
@@ -2389,11 +2270,15 @@ end lessons_setSearchTerms
 
 **Syntax**: `sqlrecord_update <xRecordsA>,<pRefreshRecords>`
 
-**Summary**: * \brief Updates records in a database using a SQL Record object.
-*
-* \param xRecordsA SQL Record object/array of SQL Record objects (numerically indexed) that has the \
-      primary key column for each record filled in along with any columns whose values you want to set.
-* \param pRefreshRecords Pass in true to refresh the record objects with new data.
+**Summary**: Updates records in a database using a SQL Record object.
+
+**Returns**: Error message in 'the result', affected rows in `it`
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pRefreshRecords` |  Pass in true to refresh the record objects with new data.
 *
 * This command updates records in the database based on the SQL Record objects you pass in. Note that the primary key \
       * column will NOT be updated.
@@ -2406,12 +2291,7 @@ end lessons_setSearchTerms
 * Update callbacks in your Table Object definitions will be called and \
       * broadcasts will be sent to callbacks during this operation.
 *
-* \package SQL Record
-*
-* \return Error message in 'the result', affected rows in 'it'
-*
-* \seealso sqlrecord_find
-
+* \package SQL Record |
 
 <br>
 
@@ -2637,35 +2517,42 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobj_createObject <pName>,<pType>,<pDBKey>`
 
-**Summary**: * \brief Creates a Table Object.
-*
-* \param pName The name of the Table Object to create.
-* \param [pType] "table" or "alias". Default is "table".
-* \param [pDBKey] Database Object table is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* Creating a Table Object allows you to take advantage of a number of SQL Yoga features.
-* SQL Yoga already knows about the tables and fields in your database and can generate
-* queries for those tables. But when you define Table Objects you can take advantage of:
-*
-* - Defining Relationships between tables, allowing SQL Yoga to generate hierachel query results.
-* - Defining Scopes, or predefined searches, which make dynamic searches a snap.
-* - Defining additional table properties i.e. a property that returns a condensed version of a field with lots of text.
-* - Defining callbacks when records are created, deleted, retrieved or updated.
-*
-* In addition, a Table Object can be an "alias" to another table. An alias is a table object  that points to a real \
-      * table but has certain conditions that filter the content returned. For example, you may have an \
-      * 'attributes' table for foods. While 'attributes' is a single table you may have a field called 'type' \
-      * that categorizes the various attributes. If you wanted to treat different types of 'attributes'  as \
-      * their own tables you could creat ean alias to the 'attributes' table. For example, you could create a
-* an alias called "region". The table would be the 'attributes' table but the 'conditions' would be:
-* <pre>type = "region"</pre>.
-* Whenever you referenced the 'region' table in a SQL Query Object or join SQL Yoga would know to target \
-      * the 'attributes' table and to add type="region" to the WHERE condition.
-*
-* \package Table
-*
-* \return Error message return in 'the result'. Table Object reference array returned in 'it'.
+**Summary**: Creates a Table Object.
 
+**Returns**: <br>**it**: Table Object reference array<br>**the result**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pName` |  The name of the Table Object to create.
+[pType]: "table" or "alias". Default is "table".
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+Creating a Table Object allows you to take advantage of a number of SQL Yoga features.
+SQL Yoga already knows about the tables and fields in your database and can generate
+queries for those tables. But when you define Table Objects you can take advantage of:
+
+- Defining Relationships between tables, allowing SQL Yoga to generate hierachel query results.
+- Defining Scopes, or predefined searches, which make dynamic searches a snap.
+- Defining additional table properties i.e. a property that returns a condensed version of a field with lots of text.
+- Defining callbacks when records are created, deleted, retrieved or updated.
+
+In addition, a Table Object can be an "alias" to another table. An alias is a table object  that points to a real
+table but has certain conditions that filter the content returned. For example, you may have an
+`attributes` table for foods. While `attributes` is a single table you may have a field called `type`
+that categorizes the various attributes. If you wanted to treat different types of `attributes`  as
+their own tables you could creat ean alias to the `attributes` table. For example, you could create a
+an alias called `region`. The table would be the `attributes` table but the `conditions` would be:
+
+```
+type = "region"
+```
+
+Whenever you referenced the `region` table in a SQL Query Object or join SQL Yoga would know to target
+the `attributes` table and to add `type="region"` to the WHERE condition.
 
 <br>
 
@@ -2675,15 +2562,9 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobj_deleteObject <pTableA>,<pDBKey>`
 
-**Summary**: * \brief Deletes a Table Object.
-*
-* \param pName The name of the Table Object to delete.
-* \param [pDBKey] Database Object table is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Table
-*
-* \return Error message
+**Summary**: Deletes a Table Object.
 
+**Returns**: Error message
 
 <br>
 
@@ -2693,41 +2574,44 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobj_get(<pTableA>,<pProp>,<pDBKey>)`
 
-**Summary**: *\brief Retrieves properties of a Table Object.
-*
-* \param pTableA Name of the table to get a property for.
-* \param pProp The property to get.
-* \param [pDBKey] Database Object table is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
+**Summary**: Retrieves properties of a Table Object.
+
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableA` |  Name of the table to get a property for. |
+| `pProp` |  The property to get.
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
 *
 * <b>Properties:</b>
 *
-* <b>conditions</b>: If a Table object is an alias to another table then this property returns any conditions that have been set. \
+| `conditions` | If a Table object is an alias to another table then this property returns any conditions that have been set. \ |
       *                                 The conditions are used to filter the table content that the alias represents. The format is \
       *                                  FIELD=VALUE,FIELD2=VALUE2,...
 *
-* <b>database</b>: The name of the Database object the Table object is associated with.
+| `database` | The name of the Database object the Table object is associated with. |
 *
-* <b>fields</b>: A return delimited list of the fields in the table.
+| `fields` | A return delimited list of the fields in the table. |
 *
-* <b>fields array</b>: The array containing all field information for the table. \
+| `fields array` | The array containing all field information for the table. \ |
       *                                  The keys are the names of the fields. Each field key has properties such as name, type, meta type, etc.
 *
-* <b>name</b>: The name of the Table object.
+| `name` | The name of the Table object. |
 *
-* <b>primary key</b>: A comma delimited list of field names that make up the primary key for the table.
+| `primary key` | A comma delimited list of field names that make up the primary key for the table. |
 *
-* <b>relationships</b>: A return delimitd list of the names of relationships associated with the table.
+| `relationships` | A return delimitd list of the names of relationships associated with the table. |
 *
-* <b>scopes</b>: A return delimited list of the names of the Table object's Scope objects.
+| `scopes` | A return delimited list of the names of the Table object's Scope objects. |
 *
-* <b>table aliases</b>: A return delimited list of names of Table objects that are aliases to the Table object.
+| `table aliases` | A return delimited list of names of Table objects that are aliases to the Table object. |
 *
-* <b>type</b>: The type of the Table object - "table" or "alias".
+| `type` | The type of the Table object - "table" or "alias". |
 *
-* \package Table
-*
-* \return value
-
+* \package Table |
 
 <br>
 
@@ -2737,16 +2621,19 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobj_getScope(<pTableA>,<pScopeName>)`
 
-**Summary**: * \brief Returns a Scope reference array.
-*
-* \param pTableA Table name or Table Reference array.
-* \param pScopeName Name of scope.
-* \param [pDBKey] Database Object table is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applies if pTableA is a name and not a reference array.
-*
-* \package Table
-*
-* \return Scope Reference array
+**Summary**: Returns a Scope reference array.
 
+**Returns**: Scope Reference array
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableA` |  Table name or Table Reference array. |
+| `pScopeName` |  Name of scope.
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applies if pTableA is a name and not a reference array.
+*
+* \package Table |
 
 <br>
 
@@ -2756,12 +2643,18 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobj_set <pTableA>,<pProp>,<pValue>,<pDBKey>`
 
-**Summary**: *\brief Retrieves properties of a Table Object.
-*
-* \param pTableA Name of the table to get a property for.
-* \param pProp The property to get.
-* \param pValue The value.
-* \param [pDBKey] Database Object table is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
+**Summary**: Retrieves properties of a Table Object.
+
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableA` |  Name of the table to get a property for. |
+| `pProp` |  The property to get. |
+| `pValue` |  The value.
+[pDBKey]: Database Object table is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`.
 *
 * <b>Properties:</b>
 *
@@ -2773,10 +2666,7 @@ Returns a string in a format similar to "1.0.0 build 1".
 *
 * <b>type</b>:
 *
-* \package Table
-*
-* \return value
-
+* \package Table |
 
 <br>
 
@@ -2786,21 +2676,23 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobjects_get(<pProp>)`
 
-**Summary**: * \brief Retrieves properties of the Table Objects in a Database Object
-*
-* \param pProp The property to get.
-* \param [pDBKey] Database Object to target. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* <b>Properties:</b>
-*
-* <b>tables</b>: An array of Table Object reference arrays.
-*
-* <b>relationships</b>: An array of Relationship Object reference arrays.
-*
-* \package Tables
-*
-* \return value
+**Summary**: Retrieves properties of the Table Objects in a Database Object
 
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pProp` |  The property to get.
+[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `tables` | An array of Table Object reference arrays. |
+| `relationships` | An array of Relationship Object reference arrays. |
 
 <br>
 
@@ -2810,16 +2702,16 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobjects_getRelationship(<pIndexOrName>,<pDBKey>)`
 
-**Summary**: * \brief Returns a Relationship object reference array.
-*
-* \param pIndexOrName The index of the relationship to retrieve. \
-      *                                    Alternatively you can pass in a name if you specified a name when creating the relationship.
-* \param [pDBKey] Database Object to target. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Tables
-*
-* \return Relationship reference array.
+**Summary**: Returns a Relationship object reference array.
 
+**Returns**: Relationship reference array.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pIndexOrName` |  The index of the relationship to retrieve. Alternatively you can pass in a name if you specified a name when creating the relationship.
+[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2829,15 +2721,16 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobjects_getTable(<pTableName>,<pDBKey>)`
 
-**Summary**: * \brief Returns a Table Object reference array.
-*
-* \param pTableName Name of the table to get the reference array for.
-* \param [pDBKey] Database Object to target. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Tables
-*
-* \return Table reference array. Empty if no Table Object exists.
+**Summary**: Returns a Table Object reference array.
 
+**Returns**: Table reference array. Empty if no Table Object exists.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableName` |  Name of the table to get the reference array for.
+[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2847,15 +2740,16 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tableobjects_tableExists(<pTableName>,<pDBKey>)`
 
-**Summary**: * \brief Determines whether a table object exists.
-*
-* \param pTableName Name of the table to get the reference array for.
-* \param [pDBKey] Database Object to target. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* \package Tables
-*
-* \return true or false
+**Summary**: Determines whether a table object exists.
 
+**Returns**: Boolean
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableName` |  Name of the table to get the reference array for.
+[pDBKey]: Database Object to target. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -2865,19 +2759,9 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblrelation_createObject <pName>,<pDBKey>`
 
-**Summary**: * \brief Creates a Relationship Object.
-*
-* \param [pName] A name for the relationship.
-* \param [pDBKey] Database Object to associate relationship with.
-*
-* Internally relationships are stored used numerical indexes but if you would like to
-* provide a name for lookup purposes you may. If you specify a name it is up to you to ensure that names
-* are unique.
-*
-* \package Table Relationship
-*
-* \return Error message in 'the result', Relationship Reference array in 'it'.
+**Summary**: Creates a Relationship Object.
 
+**Returns**: Error message in 'the result', Relationship Reference array in `it`.
 
 <br>
 
@@ -2887,15 +2771,18 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblrelation_deleteObject <pRelationA>`
 
-**Summary**: * \brief Deletes a relationship object.
-*
-* \param pRelationA Relationship Reference array or relationship name.
-* \param [pDBKey] Database Object relationship is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applicable if pRelationA is not a reference array.
-*
-* \package Table Relationship
-*
-* \return empty
+**Summary**: Deletes a relationship object.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pRelationA` |  Relationship Reference array or relationship name.
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
+*
+* \package Table Relationship |
 
 <br>
 
@@ -2905,52 +2792,55 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblrelation_get(<pRelationA>,<pProp>,<pDBKey>)`
 
-**Summary**: * \brief Retrieves a property of a Relationship Object.
-*
-* \param pRelationA Relationship name.
-* \param pProp Property to retrieve.
-* \param [pDBKey] Database Object relationship is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applicable if pRelationA is not a reference array.
+**Summary**: Retrieves a property of a Relationship Object.
+
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pRelationA` |  Relationship name. |
+| `pProp` |  Property to retrieve.
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
 *
 * <b>Properties:</b>
 *
 * <b>connection</b>:
 *
-* <b>cross-reference table</b>: The name of the table that connects the left and right tables in a n-n (many-to-many) relationship.
+| `cross-reference table` | The name of the table that connects the left and right tables in a n-n (many-to-many) relationship. |
 *
-* <b>cross-reference table key for left table</b>: A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed.
+| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
 *
-* <b>cross-reference table key for left table without values</b>: Returns the keys used for to link the cross-reference table to the left table with any hard coded column values stripped.
+| `cross-reference table key for left table without values` | Returns the keys used for to link the cross-reference table to the left table with any hard coded column values stripped. |
 *
-* <b>cross-reference table key for right table</b>: A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed.
+| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
 *
-* <b>cross-reference table key for right table without values</b>: Returns the keys used for to link the cross-reference table to the right table with any hard coded column values stripped.
+| `cross-reference table key for right table without values` | Returns the keys used for to link the cross-reference table to the right table with any hard coded column values stripped. |
 *
-* <b>database</b>: The name of the database the Relationship object is associated with.
+| `database` | The name of the database the Relationship object is associated with. |
 *
-* <b>left table key</b>: A comma delimited list of field(s) used as the key in the left table.
+| `left table key` | A comma delimited list of field(s) used as the key in the left table. |
 *
-* <b>left table key</b>: A comma delimited list of field(s) used as the key in the left table.
+| `left table key` | A comma delimited list of field(s) used as the key in the left table. |
 *
-* <b>left table key without values</b>: Returns the keys used for the left table with any hard coded column values stripped.
+| `left table key without values` | Returns the keys used for the left table with any hard coded column values stripped. |
 *
-* <b>right table key without values</b>: Returns the keys used for the right table with any hard coded column values stripped.
+| `right table key without values` | Returns the keys used for the right table with any hard coded column values stripped. |
 *
-* <b>name</b>: The name of the Relationship object.
+| `name` | The name of the Relationship object. |
 *
-* <b>order by</b>: The column to sort the records in the relationship by when they are retrieved from the database.
+| `order by` | The column to sort the records in the relationship by when they are retrieved from the database. |
 *
 * <b>owner</b>:
 *
-* <b>right table</b>: The name of the right table in the relationship. This can also be thought of as the child table.
+| `right table` | The name of the right table in the relationship. This can also be thought of as the child table. |
 *
-* <b>right table key</b>: A comma delimited list of field(s) used as the key in the right table.
+| `right table key` | A comma delimited list of field(s) used as the key in the right table. |
 *
-* <b>type</b>: Type of relationship. 'n-n' (many-to-many'), '1-n' ('one-to-many') or '1-1' ('one-to-one').
+| `type` | Type of relationship. 'n-n' (many-to-many'), '1-n' ('one-to-many') or '1-1' ('one-to-one'). |
 *
-* \package Table Relationship
-*
-* \return value
-
+* \package Table Relationship |
 
 <br>
 
@@ -2960,41 +2850,44 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblrelation_set <pRelationA>,<pProp>,<pValue>,<pDBKey>`
 
-**Summary**: * \brief Sets a property of a Relationship Object.
-*
-* \param pRelationA Relationship Reference array or relationship name.
-* \param pProp Property to retrieve.
-* \param pValue Value to set property to.
-* \param [pDBKey] Database Object relationship is associated with. Default is name returned by sqlyoga_getDefaultDatabase(). Only applicable if pRelationA is not a reference array.
+**Summary**: Sets a property of a Relationship Object.
+
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pRelationA` |  Relationship Reference array or relationship name. |
+| `pProp` |  Property to retrieve. |
+| `pValue` |  Value to set property to.
+[pDBKey]: Database Object relationship is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. Only applicable if pRelationA is not a reference array.
 *
 * <b>Properties:</b>
 *
-* <b>cross-reference table</b>: The name of the table that connects the left and right tables in a n-n (many-to-many) relationship.
+| `cross-reference table` | The name of the table that connects the left and right tables in a n-n (many-to-many) relationship. |
 *
-* <b>cross-reference table key for left table</b>: A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed.
+| `cross-reference table key for left table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the left table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
 *
-* <b>cross-reference table key for right table</b>: A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed.
+| `cross-reference table key for right table` | A comma delimited list of field(s) used as the key that connects the cross-reference table to the right table. You can pass in a hard coded value using the format COL=VALUE, escaping and quoting VALUES as needed. |
 *
-* <b>left table</b>: The name of the left table in the relationship. This can also be thought of as the parent table.
+| `left table` | The name of the left table in the relationship. This can also be thought of as the parent table. |
 *
-* <b>left table key</b>: A comma delimited list of field(s) used as the key in the left table.
+| `left table key` | A comma delimited list of field(s) used as the key in the left table. |
 *
-* <b>name</b>: The name of the Relationship object.
+| `name` | The name of the Relationship object. |
 *
-* <b>order by</b>: The column to sort the records in the relationship by when they are retrieved from the database.
+| `order by` | The column to sort the records in the relationship by when they are retrieved from the database. |
 *
 * <b>owner</b>:
 *
-* <b>right table</b>: The name of the right table in the relationship. This can also be thought of as the child table.
+| `right table` | The name of the right table in the relationship. This can also be thought of as the child table. |
 *
-* <b>right table key</b>: A comma delimited list of field(s) used as the key in the right table.
+| `right table key` | A comma delimited list of field(s) used as the key in the right table. |
 *
-* <b>type</b>: Type of relationship. 1-n (one-to-many), 1-1 (one-to-one) or n-n (many-to-many).
+| `type` | Type of relationship. 1-n (one-to-many), 1-1 (one-to-one) or n-n (many-to-many). |
 *
-* \package Table Relationship
-*
-* \return empty
-
+* \package Table Relationship |
 
 <br>
 
@@ -3004,18 +2897,21 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblscope_createObject <pTableA>,<pName>,<pDBKey>`
 
-**Summary**: * \brief Creates a Scope Object and attaches it to a Table Object.
-*
-* \param pTableA The name of the table to attach the scope to.
-* \param pName The name of the scope.
-* \param [pDBKey] Database Object connection is associated with. Default is name returned by sqlyoga_getDefaultDatabase().
-*
-* Create a Scope Object to help you generate searches dynamically.
-*
-* \package Scope
-*
-* \return Error message return in 'the result'. Scope reference array returned in 'it'.
+**Summary**: Creates a Scope Object and attaches it to a Table Object.
 
+**Returns**: <br>**it**: Scope reference array<br>**the result**: Error message
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pTableA` |  The name of the table to attach the scope to. |
+| `pName` |  The name of the scope.
+[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+
+**Description**:
+
+Create a Scope Object to help you generate searches dynamically.
 
 <br>
 
@@ -3025,16 +2921,15 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblscope_deleteObject <pScopeA>`
 
-**Summary**: * \brief Deletes a Scope Object from a Table Object.
-*
-* \param pScopeA Scope reference array. See tableobj_getScope().
-*
-* \package Scope
-*
-* \return Error message.
-*
-* \seealso tableobj_getScope()
+**Summary**: Deletes a Scope Object from a Table Object.
 
+**Returns**: Error message.
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pScopeA` |  Scope reference array. See `tableobj_getScope()`. |
 
 <br>
 
@@ -3044,32 +2939,27 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblscope_get(<pScopeA>,<pProp>)`
 
-**Summary**: * \brief Retrieves properties of a Scope Object.
-*
-* \param pScopeA Scope reference array. See tableobj_getScope().
-* \param pProp The property to get.
-*
-* <b>Properties:</b>
-*
-* <b>conditions</b>: Search conditions for the Scope (as set using tableobj_set).
-*
-* <b>database</b>: Database that Scope is associated with.
-*
-* <b>order by</b>: ORDER BY fields.
-*
-* <b>sql conditions</b>: The conditions as they will appear in the SQL statement. Any english operators used when setting the 'conditions' will have been translated into SQL.
-*
-* <b>table</b>: Table that Scope is associated with.
-*
-* <b>[related table] joins</b>: If you haven't defined relationships between tables then this is the string you set the joins to. \
-      *  If you have defined relationships then you will get the internal array that represents the join.
-*
-* \package Scope
-*
-* \return value
-*
-* \seealso tableobj_getScope()
+**Summary**: Retrieves properties of a Scope Object.
 
+**Returns**: value
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pScopeA` |  Scope reference array. See tableobj_getScope(). |
+| `pProp` |  The property to get. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `conditions` | Search conditions for the Scope (as set using `tableobj_set`). |
+| `database` | Database that Scope is associated with. |
+| `order by` | `ORDER BY` fields. |
+| `sql conditions` | The conditions as they will appear in the SQL statement. Any english operators used when setting the `conditions` will have been translated into SQL. |
+| `table` | Table that Scope is associated with. |
+| `[related table] joins` | If you haven't defined relationships between tables then this is the string you set the joins to. If you have defined relationships then you will get the internal array that represents the join. |
 
 <br>
 
@@ -3079,27 +2969,23 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Syntax**: `tblscope_set <pScopeA>,<pProp>,<pValue>`
 
-**Summary**: * \brief Sets properties of a Scope Object.
-*
-* \param pScopeA Scope reference array. See tableobj_getScope().
-* \param pProp The property to get.
-* \param pValue Value to set property to.
-*
-* <b>Properties:</b>
-*
-* <b>conditions</b>: Search conditions for the Scope. Use binding variables in order to set the value when \
-      *                  adding the scope to a SQL Query Object.
-*
-* <b>[related table] joins</b>: The related tables to that the scope requries in addition to the scopes table. \
-      *                              You can simply pass in a string like "LEFT JOIN related_table_name". \
-      *                              The string will be parsed and the ON portion of the JOIN will be included.
-*
-* <b>order by</b>: ORDER BY fields.
-*
-* \package Scope
-*
-* \return empty
-*
-* \seealso tableobj_getScope()
+**Summary**: Sets properties of a Scope Object.
 
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pScopeA` |  Scope reference array. See `tableobj_getScope()`. |
+| `pProp` |  The property to get. |
+| `pValue` |  Value to set property to. |
+
+**Description**:
+
+| Property | Description |
+| -------- |:----------- |
+| `conditions` | Search conditions for the Scope. Use binding variables in order to set the value when adding the scope to a SQL Query Object. |
+| `[related table] joins` | The related tables to that the scope requries in addition to the scopes table. You can simply pass in a string like `LEFT JOIN related_table_name`. The string will be parsed and the ON portion of the JOIN will be included. |
+| `order by` | ORDER BY fields. |
 

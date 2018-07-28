@@ -527,10 +527,7 @@ when the driver returns an error with 'the database file is locked' or 'some kin
 |:---- |:----------- |
 | `pSQL` |  SQL query to execute. |
 | `pVendorParamsA` |  Array of parameters to use for executing the query. All: report null. Valentina: location, lock type, direction. |
-| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty.
-@xOutArray: Results will be put into this array. If the array already contains numeric keys then the results will be appended.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
 
 **Description**:
 
@@ -564,12 +561,7 @@ theDataA[2]["email"]
 | Name | Description |
 |:---- |:----------- |
 | `pSQL` |  SQL query to execute. |
-| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty.
-@xOutData: Upon completion the data returned will be in this parameter.
-[pColDel]: Character to delimit columns in the returned text. Default is the default value for `revDataFromQuery` (tab character).
-[pRowDel]: Character to delimit rows in the returned text. Default is the default value for `revDataFromQuery` (return character).
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
+| `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
 
 <br>
 
@@ -704,9 +696,6 @@ dbconn_set "database name", "my database.vdb"</pre>
 **Syntax**: `dbobject_createConnectionArray(<pConnection>,<pDBKey>)`
 
 **Summary**: Converts a db cursor to a hierarchal array of Record objects based on relationships between tables.
-
-@xQueryA: The SQL Query object that created the cursor.
-@xOutArray: The resulting array of Record objects.
 
 **Returns**: Error
 
@@ -1254,8 +1243,6 @@ need to add a hard coded search condition.
 
 **Summary**: Adds an existing Scope object to a SQL Query Object.
 
-@xQueryA: A SQL Query Object array.
-
 **Returns**: empty
 
 **Parameters**:
@@ -1311,8 +1298,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array.
-@xOutArray: Upon completion holds a numerically indexed array. The keys are column names and values are column values. If xOutArray already contains numerical indexes then this command will add the returned records to the end. |
+| `pQueryA` |  A SQL Query Object array. |
 
 <br>
 
@@ -1417,8 +1403,7 @@ the SQL Query Object API to get and set properties.
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array.
-@xOutArrayA: Upon completion this will hold row values. The keys are column names and values are column values. |
+| `pQueryA` |  A SQL Query Object array. |
 
 <br>
 
@@ -1613,8 +1598,7 @@ a SQL Query Object. After opening a cursor you can interact with the cursor usin
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-@xOutArray: Upon completion holds a numerically indexed array. The keys are column names and values are column values. If `xOutArray` already contains numerical indexes then this command will add the returned records to the end. |
+| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject(). |
 
 **Description**:
 
@@ -1645,8 +1629,7 @@ theDataA[2]["email"]
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`.
-@xOutData: Upon completion the data returned will be in this parameter. |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 **Description**:
 
@@ -1668,8 +1651,7 @@ The 'column delimter' and 'row delimiter' properties of the SQL Query Object wil
 
 | Name | Description |
 |:---- |:----------- |
-| `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject().
-@xOutRecordsA: Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 
 **Description**:
 
@@ -1698,8 +1680,6 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 **Syntax**: `sqlquery_set <xQueryA>,<pProp>,<pValue>`
 
 **Summary**: Sets properties on a SQL Query Object array.
-
-@xQueryA: A SQL Query Object array as created using `sqlquery_createObject()`.
 
 **Returns**: empty
 
@@ -2091,8 +2071,7 @@ Other keys will have been removed since the data no longer exists in the databas
 | Name | Description |
 |:---- |:----------- |
 | `pRecordA` |  Can be the name of a table or a SQL Record object. Pass in an object if you want to specify the connection and/or database to use. Otherwise default database and default database connection are assumed. |
-| `pParamsA` |  Pass a string to search on the primary key field for the table. If primary key is composed of more than one field then pass in `name:value,name:value` pairs. Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned.
-@xRecordsA: [out] Contains the found record(s). |
+| `pParamsA` |  Pass a string to search on the primary key field for the table. If primary key is composed of more than one field then pass in `name:value,name:value` pairs. Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned. |
 
 **Description**:
 
@@ -2220,8 +2199,6 @@ sqlrecord_link theLessonA, theStepA
 **Syntax**: `sqlrecord_set <xRecordA>,<pProp>,<pValue>,<pPassThru>`
 
 **Summary**: Sets a property of a SQL Record object.
-
-@xRecordA: SQL Record object that you want to set the property for.
 
 **Returns**: Error message
 

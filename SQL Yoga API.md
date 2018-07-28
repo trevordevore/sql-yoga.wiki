@@ -157,7 +157,7 @@
 After calling this command no changes you make to the database will be saved until you call `dbconn_commitTransaction`. You can
 cancel any changes you made to the database by calling `dbconn_rollbackTransaction` rather than `dbconn_commitTransaction`.
 
-**Example**:
+**Examples**:
 ```
 ## Start a transaction in the database.
 dbconn_beginTransaction
@@ -567,7 +567,7 @@ This handler will query a database and convert any returned records into a multi
 Each row in the database cursor will be represented by a number in the first dimension. Each column
 in each row will be contained in the second dimension for that number.
 
-**Example**:
+**Examples**:
 ```
 # A cursor with 2 columns (name and email) and 2 rows:
 
@@ -645,7 +645,7 @@ theDataA[2]["email"]
 
 Different vendor types have different options.
 
-**Example**:
+**Examples**:
 ```
 ## SQLite Example
 dbconn_set "file", thePathToDatabaseFile
@@ -1351,7 +1351,7 @@ If you are passing in multiple arrays for use in replacing the bindings used in
 the scope condition then each array MUST have the same number of numeric entries.
 The **string** key will only be used from the first array passed in however.
 
-**Example**:
+**Examples**:
 ```
 put sqlquery_createObject("lessons") into theQueryA
 sqlquery_addScope theQueryA, "lessons linked to manuals"
@@ -1406,7 +1406,7 @@ When converting a cursor to records any relationships that have been defined wil
 SQL results into a hierarchy representing defined relationships. Each record will have a `@table` key in the array
 that contains the name of the table the record represents.
 
-**Example**:
+**Examples**:
 ```
 # A Records array that has a lesson table with step table children:
 
@@ -1444,7 +1444,7 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 This command will perform a `CREATE` based on the parameters you pass in.
 
-**Example**:
+**Examples**:
 ```
 ## Create lesson
 put 0 into theValuesA["draft"]
@@ -1697,7 +1697,7 @@ records into a multi-dimensional array. Each row in the database cursor will be 
 by a number in the first dimension. Each column in each row will be contained in the second
 dimension for that number.
 
-**Example**:
+**Examples**:
 ```
 # A cursor with 2 columns (name and email) and 2 rows:
 
@@ -1754,7 +1754,7 @@ Table and Relationship  objects will be used to transform the flat SQL results i
 a hierarchy representing defined relationships. Each record will have a `@table` key
 in the array that contains the name of the table the record represents.
 
-**Example**:
+**Examples**:
 ```
 # A Records array that has a lesson table with step table children:
 
@@ -1906,7 +1906,7 @@ You can see that the WHERE clause searches the name field of the food table for 
 
 This command will perform an UPDATE based on the parameters you pass in.
 
-**Example**:
+**Examples**:
 ```
 ## Update lesson with id of 2
 put 0 into theValuesA["draft"]
@@ -2093,7 +2093,7 @@ This command creates records in the database based on the SQL Record object you 
 If you pass in empty values for any of the fields in the primary key for the table then they \
 will not be included in the `CREATE` statement.
 
-**Example**:
+**Examples**:
 ```
 put sqlrecord_createObject("lessons") into theRecordA
 sqlrecord_set theRecordA, "title", "A new title"
@@ -2152,7 +2152,7 @@ broadcasts will be sent to callbacks during this operation.
 After this handler completes xRecordsA will only contain SQL Record(s) with the`"@table` key.
 Other keys will have been removed since the data no longer exists in the database.
 
-**Example**:
+**Examples**:
 ```
 ## Find lesson record in db with id of 12 and store in theRecordA
 sqlrecord_find "lessons", 12, theRecordA
@@ -2188,7 +2188,7 @@ put the result into theError
 - If the primary key for the table is composed of more than one field then pass in `name:value,name:value` pairs.
 - Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned.
 
-**Example**:
+**Examples**:
 ```
 ## Find lesson with id of 2 and store it in theRecordA
 sqlrecord_find "lessons", 2, theRecordA
@@ -2298,7 +2298,7 @@ This handler will link two records together if you have defined a relationship b
 the two tables. You just need to fill in the column keys for each record that are
 needed to uniquely identify them.
 
-**Example**:
+**Examples**:
 ```
 put sqlrecord_createObject("lessons") into theLessonA
 sqlrecord_set theLessonA, "id", 2
@@ -2372,7 +2372,7 @@ This handler will unlink two records from each other if you have defined a relat
 the two tables. You just need to fill in the column keys for each record that are
 needed to uniquely identify them.
 
-**Example**:
+**Examples**:
 ```
 put sqlrecord_createObject("lessons") into theLessonA
 sqlrecord_set theLessonA, "id", 2
@@ -2409,7 +2409,7 @@ column will NOT be updated.
 Update callbacks in your Table Object definitions will be called and
 broadcasts will be sent to callbacks during this operation.
 
-**Example**:
+**Examples**:
 ```
 sqlrecord_find "lessons", theID, theRecordA
 sqlrecord_set theRecordA, "title", "A new title"
@@ -2439,7 +2439,7 @@ sqlrecord_update theRecordA
 
 Helper command for populating arrays.
 
-**Example**:
+**Examples**:
 ```
 put empty into tFieldsA
 sqlyoga_addToArray tFieldsA, "name:id", "type:sequence"
@@ -2461,7 +2461,7 @@ sqlyoga_addToArray tFieldsA, "name:id", "type:sequence"
 
 Each parameter is a key:value pair.
 
-**Example**:
+**Examples**:
 ```
 put sqlyoga_array("id:1", "label:My Record") into tDataA
 ```
@@ -2488,7 +2488,7 @@ put sqlyoga_array("id:1", "label:My Record") into tDataA
 
 Helper command for populating arrays.
 
-**Example**:
+**Examples**:
 ```
 put "a value" into theFieldsA[1]
 sqlyoga_arrayPush theFieldsA, "another value" -- added to theFieldsA[2]

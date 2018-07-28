@@ -647,6 +647,40 @@ Different vendor types have different options.
 
 **Example**:
 ```
+## SQLite Example
+dbconn_set "file", thePathToDatabaseFile
+dbconn_setVendor "sqlite", "options", "binary,extensions"
+```
+
+```
+## MySQL Example
+dbconn_set "host", "localhost"
+dbconn_set "username", "root"
+dbconn_set "password", empty
+dbconn_set "database name", "sql_yoga_test"
+```
+
+```
+## ODBC Example
+-- Note: When calling dbconn_createObject you pass in 3 parameters
+--                The 2nd is "odbc" and the 3rd is the type of database you are
+--                connection too
+-- dbconn_createObject "development", "odbc", "sql server"
+dbconn_set "dsn", "sqlserver_odbc"
+dbconn_set "username", "odbc_user"
+dbconn_set "password", empty
+```
+
+```
+## Local Valentina Example
+dbconn_set "file", theDatabase
+dbconn_setVendor "valentina", "mac serial number", MyValMacSerialNumber
+dbconn_setVendor "valentina", "win serial number", MyValWinSerialNumber
+dbconn_setVendor "valentina", "unix serial number", MyValUnixSerialNumber
+dbconn_setVendor "valentina", "encryption key", MyEncryptionKey
+```
+
+```
 ## Valentina Client Example
 dbconn_set "host", "localhost"
 dbconn_set "username", "sa"
@@ -2155,6 +2189,20 @@ put the result into theError
 - Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned.
 
 **Example**:
+```
+## Find lesson with id of 2 and store it in theRecordA
+sqlrecord_find "lessons", 2, theRecordA
+put the result into theError
+-- theRecordA contains a single SQL Record object
+```
+
+```
+## Find record using primary key composed of two fields (id_1 and id_2)
+sqlrecord_find "object", "id_1:53,id_2:25", theRecordA
+put the result into theError
+-- theRecordA contains a single SQL Record object
+```
+
 ```
 ## Find lessons with ids of 12 or 15 and order by id
 ## Store result in theRecordsA

@@ -528,9 +528,6 @@ when the driver returns an error with 'the database file is locked' or 'some kin
 | `pSQL` |  SQL query to execute. |
 | `pVendorParamsA` |  Array of parameters to use for executing the query. All: report null. Valentina: location, lock type, direction. |
 | `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
-| `@xOutArray` |  Results will be put into this array. If the array already contains numeric keys then the results will be appended.
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 **Description**:
 
@@ -565,11 +562,6 @@ theDataA[2]["email"]
 |:---- |:----------- |
 | `pSQL` |  SQL query to execute. |
 | `pBindingsA` |  Array of values to bind to pSQL.  Key `1` will replace `:1` in the query, etc. You can pass empty. |
-| `@xOutData` |  Upon completion the data returned will be in this parameter.
-[pColDel]: Character to delimit columns in the returned text. Default is the default value for `revDataFromQuery` (tab character).
-[pRowDel]: Character to delimit rows in the returned text. Default is the default value for `revDataFromQuery` (return character).
-[pConnName]: The name of a Database Connection. The default is the `default connection` for the Database Object.
-[pDBKey]: Database Object connection is associated with. Default is name returned by `sqlyoga_getDefaultDatabase()`. |
 
 <br>
 
@@ -1257,7 +1249,6 @@ need to add a hard coded search condition.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array. |
 | `pScope` |  The name of the Scope object to add to the query. |
 | `pParamsDotDotDot` |  Pass in additional parameters for use with any binding entries in the scopes conditions. You can pass in strings or a numerically indexed array. |
 
@@ -1291,12 +1282,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Returns**: Error message
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-
 <br>
 
 ## <a name="sqlquery_convertToArray"></a>sqlquery_convertToArray
@@ -1314,7 +1299,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array. |
-| `@xOutArray` |  Upon completion holds a numerically indexed array. The keys are column names and values are column values. If xOutArray already contains numerical indexes then this command will add the returned records to the end. |
 
 <br>
 
@@ -1327,13 +1311,6 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 **Summary**: Converts a SQL Object's open database cursor into records.
 
 **Returns**: Error message.
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array.
-xOutRecordsA" Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
 
 **Description**:
 
@@ -1427,7 +1404,6 @@ the SQL Query Object API to get and set properties.
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array. |
-| `@xOutArrayA` |  Upon completion this will hold row values. The keys are column names and values are column values. |
 
 <br>
 
@@ -1463,7 +1439,6 @@ the SQL Query Object API to get and set properties.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 | `pProp` |  The property to get. |
 
 **Description**:
@@ -1602,12 +1577,6 @@ the SQL Query Object API to get and set properties.
 
 **Returns**: <br>**it**: Cursor id<br>**the result**: Error string
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-
 **Description**:
 
 Use this command to open a database cursor after setting the appropriate properties of
@@ -1630,7 +1599,6 @@ a SQL Query Object. After opening a cursor you can interact with the cursor usin
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using sqlquery_createObject(). |
-| `@xOutArray` |  Upon completion holds a numerically indexed array. The keys are column names and values are column values. If `xOutArray` already contains numerical indexes then this command will add the returned records to the end. |
 
 **Description**:
 
@@ -1665,7 +1633,6 @@ theDataA[2]["email"]
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-| `@xOutData` |  Upon completion the data returned will be in this parameter. |
 
 **Description**:
 
@@ -1688,7 +1655,6 @@ The 'column delimter' and 'row delimiter' properties of the SQL Query Object wil
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
-| `@xOutRecordsA` |  Upon completion holds a numerically indexed array. If you pass in an array that already has numerical indexes then the array will be added to. |
 
 **Description**:
 
@@ -1724,7 +1690,6 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
 | `pProp` |  The property to set. |
 | `pValue` |  The value to set the property to. |
 
@@ -1768,7 +1733,6 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 | Name | Description |
 |:---- |:----------- |
-| `@xQueryA` |  A SQL Query Object array. |
 | `pString` |  A string representing the terms a user wants to search for. |
 | `pConditions` |  A string representing the SQL WHERE clause. :1 appears where you want to insert search terms. You do no need to wrap :1 in single quotes as this function always assumes you are searching for a string and wraps the strings in single quotes for you. |
 | `pDefaultOperator` |  Default boolean operator to use between words that do not explicity state one. Options are `AND` (default) or `OR`. |
@@ -2018,7 +1982,6 @@ a particular column.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  SQL Records object/array of SQL Record objects (numerically indexed). |
 | `pRefreshRecords` |  Pass in `false` if you do not want to refresh the records with data from the database after you create them. |
 
 **Description**:
@@ -2076,12 +2039,6 @@ update values in this array as there are special keys in the array that get upda
 
 **Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecordsA` |  Records array/array of Record arrays (numerically indexed) that has the primary key column for each record filled in. |
-
 **Description**:
 
 This command deletes records from the database based on the Record array(s) passed in.
@@ -2118,7 +2075,6 @@ Other keys will have been removed since the data no longer exists in the databas
 |:---- |:----------- |
 | `pRecordA` |  Can be the name of a table or a SQL Record object. Pass in an object if you want to specify the connection and/or database to use. Otherwise default database and default database connection are assumed. |
 | `pParamsA` |  Pass a string to search on the primary key field for the table. If primary key is composed of more than one field then pass in `name:value,name:value` pairs. Pass in an array whose keys are properties of a SQL Query object for more control over results. In this case an array of SQL Record objects is returned. |
-| `@xRecordsA` |  [out] Contains the found record(s). |
 
 **Description**:
 
@@ -2200,7 +2156,6 @@ end lessons_getShortDescription
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  Record array that you want to get the property for. |
 | `pTable` |  The table whose related records should be retrieved. |
 
 **Description**:
@@ -2221,13 +2176,6 @@ to retrieve related records for many records at once.
 **Summary**: Links two records represented by xRecord1A and xRecord2A together in the database.
 
 **Returns**: Error message
-
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecord1A` |  The primary Record array. |
-| `@xRecord2A` |  The Record array that should be linked to xRecord1A. |
 
 **Description**:
 
@@ -2261,7 +2209,6 @@ sqlrecord_link theLessonA, theStepA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordA` |  SQL Record object that you want to set the property for. |
 | `pProp` |  The property to set. |
 | `pValue` |  The value to set the property to. |
 | `pPassThru` |  Set to true if SQL Yoga should not quote and escape the value you set. This is useful when setting the value of an expression or a value like CURRENT_TIMESTAMP. Default is false. |
@@ -2303,13 +2250,6 @@ end lessons_setSearchTerms
 
 **Returns**: Error message
 
-**Parameters**:
-
-| Name | Description |
-|:---- |:----------- |
-| `@xRecord1A` |  The primary Record array. |
-| `@xRecord2A` |  The Record array that should be unlinked from xRecord1A. |
-
 **Description**:
 
 This handler will unlink two records from each other if you have defined a relationship between
@@ -2342,7 +2282,6 @@ sqlrecord_unlink theLessonA, theStepA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xRecordsA` |  SQL Record object/array of SQL Record objects (numerically indexed) that has the primary key column for each record filled in along with any columns whose values you want to set. |
 | `pRefreshRecords` |  Pass in true to refresh the record objects with new data. |
 
 **Description**:
@@ -2375,7 +2314,6 @@ broadcasts will be sent to callbacks during this operation.
 
 | Name | Description |
 |:---- |:----------- |
-| `@xArrayA` |  The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added. |
 | `pKey` |  Key of xArrayA to store key/values in. |
 | `pKeyValue` |  Key/Value pairs in the format key:value. Each key value passed in will be added to the new key of pArray. |
 
@@ -2422,7 +2360,6 @@ put sqlyoga_array("id:1", "label:My Record") into tDataA
 
 | Name | Description |
 |:---- |:----------- |
-| `@xArrayA` |  The array to add an element to. A new key equal to the number of elements of xArrayA + 1 will be added. |
 | `pValue` |  Variable to add to array. |
 
 **Description**:

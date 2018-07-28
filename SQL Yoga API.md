@@ -1629,17 +1629,16 @@ put the result into theError
 
 **Syntax**: `sqlquery_moveToRecord <pQueryA>,<pRecNum>`
 
-**Summary**: * \brief Navigates to the specified record in a SQL Query Object's database cursor.
-*
-* \param pQueryA A SQL Query Object array as created using sqlquery_createObject().
-* \param pRecNum The number of the record to navigate to, starting from 1.
-*
-* \package SQL Query
-*
-* \return true/false
-*
-* \seealso sqlquery_retrieve
+**Summary**: Navigates to the specified record in a SQL Query Object's database cursor.
 
+**Returns**: Boolean
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pQueryA` |  A SQL Query Object array as created using `sqlquery_createObject()`. |
+| `pRecNum` |  The number of the record to navigate to, starting from 1. |
 
 <br>
 
@@ -1815,9 +1814,7 @@ put the result into theError
 |:---- |:----------- |
 | `pString` |  A string representing the terms a user wants to search for. |
 | `pConditions` |  A string representing the SQL WHERE clause. :1 appears where you want to insert search terms. You do no need to wrap :1 in single quotes as this function always assumes you are searching for a string and wraps the strings in single quotes for you. |
-| `pDefaultOperator` |  Default boolean operator to use between words that do not explicity state one.
- - "AND": Default
- - "OR" |
+| `pDefaultOperator` |  Default boolean operator to use between words that do not explicity state one. Options are `AND` (default) or `OR`. |
 
 **Description**:
 
@@ -1843,7 +1840,7 @@ field='tacos' OR field='pizza'
 A search string such as
 
 ```
-<pre>"cheese pizza" tacos</pre>
+"cheese pizza" tacos
 ```
 
 might look like this in a WHERE clause:

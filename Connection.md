@@ -14,40 +14,9 @@ If you are not using Levure, or you want to configure your connections using the
 
 ## Connecting to a database
 
-To connect to a database using a pre-configured connection object use `[dbconn_connect`](SQL-Yoga-API#dbconn_connect). If a connection fails then an error is thrown. This allows you to handle the error globally in your application by adding your own `errorDialog` handler to a script in the message path (e.g. a library).
+To connect to a database using a pre-configured connection object use `[dbconn_connect`](SQL-Yoga-API#dbconn_connect). If a connection fails then an error is thrown. This allows you to handle the error globally in your application by adding your own `errorDialog` handler to a script in the message path (e.g. a library). 
 
-```
-# Card script
-on openCard
-  ...
-
-  dbconn_connect
-    
-  ...
-end openCard
-
-# library script
-on errorDialog pError
-  # Let the IDE display the error in development
-  if the environment is "development" then pass errorDialog
-
-  switch item 1 of pError 
-    case "sqlyoga_connection_err"
-      # handle connection error here
-      break
-  end switch
-end errorDialog
-```
-
-You can also wrap the call to `dbconn_disconnect` using a `try/catch` block:
-
-```
-try
-  dbconn_connect
-catch e
-  answer "An error occurred while connecting to the database:" && e
-end try
-```
+For more information on handling errors refer to the [Error Handling](Error-Handling) page.
 
 ## Working with multiple Connection objects
 

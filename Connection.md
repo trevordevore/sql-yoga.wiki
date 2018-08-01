@@ -48,3 +48,27 @@ catch e
   answer "An error occurred while connecting to the database:" && e
 end try
 ```
+
+## Working with multiple Connection objects
+
+You are not limited to how many connection objects you create. In order to make writing SQL Yoga code easier, all API calls in the library assume you are targeting the default Connection Object of the default Database object. The name of the default Connection object is a property of a Database object and can be retrieved by calling [`dbobject_get()`](SQL-Yoga-API#dbobject_get):
+
+```
+put dbobject_get("default connection")  
+```
+
+For example, you look at the [`sqlquery_createObject()`](SQL-Yoga-API#sqlquery_createObject) function you will notice that the 2nd and 3rd parameters are optional: `pConnection` and `pDBKey`. If the 3rd parameter is empty then the Database object name returned by [`sqlyoga_getDefaultDatabase()`](SQL-Yoga-API#sqlyoga_getDefaultDatabase) will be used. If the 2nd parameter is empty then the `default connection` Database object property will be used.
+
+If you want to work with more than one Connection Object you have two options.
+
+**Option 1:** in the name of the Connection object to any API calls that accept the `pConnection` parameter.
+
+```
+put sqlquery_createObject("lessons", "my connection name") into theQueryA
+```
+
+**Option 2:** Change the name of the default Connection object by setting the `default connection` property for the Database Object using [`dbobject_set`](SQL-Yoga-API#dbobject_set):
+
+```
+dbobject_set "default connection", "my connection name"
+```

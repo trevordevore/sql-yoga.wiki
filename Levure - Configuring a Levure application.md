@@ -1,5 +1,7 @@
 # Adding SQL Yoga to a Levure application
 
+The SQL Yoga repo includes the necessary files to work as a Helper in the [Levure framework](https://www.github.com/trevordevore/levure). Using SQL Yoga with Levure simplifies configuration and development work.
+
 ## Add as a helper
 The simplest way is to download the SQL Yoga repository, rename the folder to "sql yoga" and place it in your applications "helpers" folder. The next time you open your application in the IDE SQL Yoga will be loaded.
 

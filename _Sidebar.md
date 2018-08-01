@@ -6,5 +6,6 @@
 
 SQL Yoga USER GUIDE
 * [Home](./)
+* [Connections](Connection)
 * [Table Behaviors](Table-Behaviors)
 * [Migrating from SQL Yoga 1.x](Migrating-from-SQL-Yoga-1x)

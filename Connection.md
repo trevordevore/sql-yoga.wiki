@@ -4,7 +4,7 @@ Connection objects are used by SQL Yoga to connect to databases that have the sa
 
 A Database object can have multiple connections. For example, you can define one connection that connects to a database used for testing and another that connects to the live database.
 
-The default connection that SQL Query and SQL Record objects use can be changed at any time by setting the `default connection` property (see [dbobject_set](SQL-Yoga-API#dbconn_set)) of the Database object. Whenever you call a handler that takes a connection object as a parameter you can leave the parameter empty to use the `default connection`.
+The default connection that SQL Query and SQL Record objects use can be changed at any time by setting the `default connection` property (see [`dbobject_set`](SQL-Yoga-API#dbconn_set)) of the Database object. Whenever you call a handler that takes a connection object as a parameter you can leave the parameter empty to use the `default connection`.
 
 ## Configuration
 

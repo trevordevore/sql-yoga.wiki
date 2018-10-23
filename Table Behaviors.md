@@ -10,7 +10,7 @@ Each table in your database is represented by a Table object in SQL Yoga. You ca
 
 ## Creating a table behavior stack
 
-To define a table behavior you create a stack using the following naming convention:
+To define a table behavior you create a stack (script only stacks are appropriate here) using the following naming convention:
 
 ```
 [TABLE_NAME] table behavior
@@ -28,13 +28,13 @@ SQL Yoga will look for a table behavior stack to send messages to and if you req
 
 To add a new property to a table object you add getters and setters to the table object behavior script. 
 
-A getter is a function defined using the following naming convention:
+A getter is a `function` defined using the following naming convention:
 
 ```
 [TABLE_NAME]_get[PROPERTY_NAME_WITHOUT_SPACES]
 ```
 
-A setter is a command defined as follows:
+A setter is a `command` defined as follows:
 
 ```
 [TABLE_NAME]_set[PROPERTY_NAME_WITHOUT_SPACES]
@@ -106,7 +106,7 @@ command skill_beforeCreate @xRecordA, pConnectionA
 end skill_beforeCreate
 ```
 
-With the callback defined, you can now create a new skill record and the proper sequence will automatically be inserted. When the following code is executed the `skill_beforeCreate` will be called from the `sqlrecord_create` handler. The record array (`xRecordA`) that is passed in will have the `label` property set to `My New Skill`. The `sequence` column will be populated and then the record will be inserted into the database.
+With the callback defined, you can now create a new skill record and the proper sequence will automatically be inserted. When the following code is executed the `skill_beforeCreate` handler will be called from the `sqlrecord_create` handler. The record array (`xRecordA`) that is passed in will have the `label` property set to `My New Skill`. The `sequence` column will be populated and then the record will be inserted into the database.
 
 ```
 local tSkillA

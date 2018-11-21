@@ -2,7 +2,7 @@
 
 *Database library for LiveCode*
 
-This repository hosts the source code for the SQL Yoga library for LiveCode. While the library can be used independently of any framework, SQL Yoga is distributed as a Helper for the [Levure framework](https://www.github.com/trevordevore/levure).
+This repository hosts the source code for the SQL Yoga library for LiveCode. While the library can be used independently of any framework, SQL Yoga is distributed as a Helper for the [Levure framework](https://www.github.com/trevordevore/levure). The Helper format provides a much simpler means of configuring and using the SQL Yoga library using YAML files.
 
 ## Learning about SQL Yoga
 

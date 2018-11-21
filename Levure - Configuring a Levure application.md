@@ -7,7 +7,7 @@ The simplest way is to download the SQL Yoga repository, rename the folder to "s
 
 ## Configure app.yml
 
-In the `app.yml` file you tell SQL Yoga where to find your database configuration files. Add the following to the `app.yml` file.
+In the `app.yml` file you tell SQL Yoga where to find your database configuration files and the name of the database object that will be created. Add the following to the `app.yml` file.
 
 **app.yml**
 
@@ -15,6 +15,7 @@ In the `app.yml` file you tell SQL Yoga where to find your database configuratio
 sql yoga:
   configuration:
     - filename: ./database
+      database key: default
 ```
 
 ## Create the database folder
@@ -22,6 +23,17 @@ sql yoga:
 Since you told SQL Yoga that configuration files are stored in a `database` folder you now need to create the folder. Create the `database` folder in the `app` folder (alongside the `ui`, `behaviors`, etc. folders).
 
 # Configuring SQL Yoga
+
+When your app is opened up in the IDE the SQL Yoga helper will look for any YAML files in the configuration folder, load them into memory, convert them into a LiveCode array, and then pass that array to [dbobject_initialize](SQL-Yoga-API#dbobject_initialize).
+
+You can configure the following objects in the YAML files:
+
+- connections
+- tables
+- relationships
+- scopes
+
+You can split up different objects into different YAML files for the sake of readability. One approach is to create a `connections.yml` and `table objects.yml`. The `table objects.yml` file can define tables, relationships, and scopes.
 
 ## Create the connections.yml file
 
@@ -34,3 +46,11 @@ connections:
     adaptor: sqlite
     file: ./database/to-do.sqlite
 ```
+
+### Creating tables, relationships, and scopes
+
+In the `./app/database` folder create a file named `table objects.yml`. You will add YAML for configuring any table, relationship, and scope objects to this file.
+
+[table YAML](Table-Objects#Creating-Table-objects)
+[relationship YAML](Relationships#Creating-Relationship-Objects)
+[scope YAML](Scopes#Creating-Scope-Objects)

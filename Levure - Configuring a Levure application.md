@@ -51,6 +51,6 @@ connections:
 
 In the `./app/database` folder create a file named `table objects.yml`. You will add YAML for configuring any table, relationship, and scope objects to this file.
 
-[table YAML](Table-Objects#Creating-Table-objects)
-[relationship YAML](Relationships#Creating-Relationship-Objects)
-[scope YAML](Scopes#Creating-Scope-Objects)
+- [table YAML](Table-Objects#Creating-Table-objects)
+- [relationship YAML](Relationships#Creating-Relationship-Objects)
+- [scope YAML](Scopes#Creating-Scope-Objects)

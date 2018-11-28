@@ -32,8 +32,9 @@ You can configure the following objects in the YAML files:
 - tables
 - relationships
 - scopes
+- sql query templates
 
-You can split up different objects into different YAML files for the sake of readability. One approach is to create a `connections.yml` and `table objects.yml`. The `table objects.yml` file can define tables, relationships, and scopes.
+You can split up different objects into different YAML files for the sake of readability. One approach is to create a `connections.yml`, `table objects.yml`, and `query templates.yml`. The `table objects.yml` file can define tables, relationships, and scopes.
 
 ## Create the connections.yml file
 
@@ -54,3 +55,4 @@ In the `./app/database` folder create a file named `table objects.yml`. You will
 - [table YAML](Table-Objects#Creating-Table-objects)
 - [relationship YAML](Relationships#Creating-Relationship-Objects)
 - [scope YAML](Scopes#Creating-Scope-Objects)
+- [sql query template YAML](Query-Templates#Creating-SQL-Query-Template-objects)

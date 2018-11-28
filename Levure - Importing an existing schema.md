@@ -1,4 +1,4 @@
-# Import an existing database schema in a Levure application
+# Import an existing database schema into the database YAML file
 
 1. Open your Levure application in the LiveCode IDE.
 2. In the message box call `dbconn_connect`.

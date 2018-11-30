@@ -6,6 +6,8 @@ SQL Yoga is a database library for LiveCode built on top of RevDB or Valentina. 
 
 While the library can be used independently of any framework, SQL Yoga is distributed as a Helper for the [Levure framework](https://www.github.com/trevordevore/levure). Levure makes using SQL Yoga much easier from a configuration and customization perspective.
 
+SQL Yoga works with LiveCode 8 or newer.
+
 ## SQL Yoga Features
 
 Here are examples of some of the features in SQL Yoga.

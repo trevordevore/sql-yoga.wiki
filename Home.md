@@ -2,13 +2,53 @@
 
 *Database library for LiveCode*
 
-This repository hosts the source code for the SQL Yoga library for LiveCode. While the library can be used independently of any framework, SQL Yoga is distributed as a Helper for the [Levure framework](https://www.github.com/trevordevore/levure). The Helper format provides a much simpler means of configuring and using the SQL Yoga library using YAML files.
+SQL Yoga is a database library for LiveCode built on top of RevDB or Valentina. Using the database schema and information from you, the developer, SQL Yoga allows you to write less code when querying and updating an application's database. It also provides additional callbacks and opportunities to validate the data.
+
+While the library can be used independently of any framework, SQL Yoga is distributed as a Helper for the [Levure framework](https://www.github.com/trevordevore/levure). Levure makes using SQL Yoga much easier from a configuration and customization perspective.
+
+## SQL Yoga Features
+
+Here are examples of some of the features in SQL Yoga.
+
+Generate queries by creating and setting properties on [SQL Query objects](SQL-Query) or [SQL Record objects](SQL-Record).
+
+```
+put sqlquery_createObject("news_releases") into tQueryA
+sqlquery_set tQueryA, "sort by", "published_date"
+sqlquery_retrieveAsData tQueryA, tNewsReleases
+```
+
+Easily update records.
+
+```
+put 2 into tRecId
+put true into tTaskA["complete"]
+sqlquery_update "task", tRecId, tTaskA
+```
+
+Chain together predefined search conditions using scope obects.
+
+```
+put sqlquery_createObject("todo_items") into tQueryA
+sqlquery_addScope tQueryA, "not complete"
+sqlquery_addScope tQueryA, "name contains", \
+          sqlyoga_splitUserSearchString(the text of field "Search")
+sqlquery_retrieveAsArray tQueryA, tFilteredToDosA
+```
+
+Leverage relationships between tables.
+
+```
+put sqlquery_createObject("todo_items") into tQueryA
+sqlquery_set tQueryA, "related table joins", "people"
+sqlquery_retrieveAsArray tQueryA, tToDosWithAssignedPeopleA
+```
 
 ## Example Application
 
 For an example of a Levure application that uses SQL Yoga check out the [sql-yoga-levure repository](https://github.com/trevordevore/sql-yoga-levure-app).
 
-## Learning about SQL Yoga
+## Learning to use SQL Yoga
 
 ### Get up and running with an existing database
 
@@ -24,7 +64,7 @@ For an example of a Levure application that uses SQL Yoga check out the [sql-yog
 
 ### What's next?
 
-1. [Read about error handling](https://github.com/trevordevore/sql-yoga/wiki/Error-Handling)
-2. [Connect to your database](https://github.com/trevordevore/sql-yoga/wiki/Connection#connecting-to-a-database)
-3. Start querying your database using [SQL Query objects](https://github.com/trevordevore/sql-yoga/wiki/SQL-Query) and [SQL Record objects](https://github.com/trevordevore/sql-yoga/wiki/SQL-Record)
+1. [Read about error handling](Error-Handling)
+2. [Connect to your database](Connection#connecting-to-a-database)
+3. Start querying your database using [SQL Query objects](SQL-Query) and [SQL Record objects](SQL-Record)
 4. Review the rest of the documentation to learn about all of the possibilites.

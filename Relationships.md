@@ -37,7 +37,13 @@ relationships:
 
 ## Using relationship objects when generating queries
 
-Once you have defined Relationship objects you can leverage them when working with [SQL Query objects](SQL-Query).
+Once you have defined Relationship objects you can leverage them when working with queries:
+
+- Set the `related table joins` property on a [SQL Query object](SQL-Query) to include columns from related tables.
+- Call `sqlquery_convertToRecords` to retrieve the results of a [SQL Query object](SQL-Query) query as a hierarchal array.
+- Call `sqlrecord_getRelated` to get records related to the [SQL Record](SQL-Record) objects.
+- Link or unlink to records in the database using [`sqlrecord_link`](SQL-Yoga-API#sqlrecord_link) and [`sqlrecord_unlink`](SQL-Yoga-API#sqlrecord_unlink)
+- When creating or updating a record (or records) using [`sqlquery_create`](SQL-Yoga-API#sqlquery_create), [`sqlquery_update`](SQL-Yoga-API#sqlquery_update), [`sqlrecord_create`](SQL-Yoga-API#sqlrecord_create), and [`sqlrecord_update`](SQL-Yoga-API#sqlrecord_update) you can pass in nested arrays for related tables which will create new records in the related table and link them to the record passed in.
 
 ### Joining Records
 

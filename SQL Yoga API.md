@@ -24,36 +24,36 @@
 >
 - [dbconn_set](#dbconn_set)
 - [dbconn_setVendor](#dbconn_setVendor)
-- [dbobject_createConnectionArray](#dbobject_createConnectionArray)
 - [dbobject_createFromArray](#dbobject_createFromArray)
 - [dbobject_createFromFile](#dbobject_createFromFile)
->
 - [dbobject_createFromObject](#dbobject_createFromObject)
+>
 - [dbobject_createObject](#dbobject_createObject)
 - [dbobject_deleteConnection](#dbobject_deleteConnection)
 - [dbobject_deleteObject](#dbobject_deleteObject)
 - [dbobject_deleteQueryTemplate](#dbobject_deleteQueryTemplate)
->
 - [dbobject_exists](#dbobject_exists)
+>
 - [dbobject_get](#dbobject_get)
 - [dbobject_getArray](#dbobject_getArray)
 - [dbobject_getArrays](#dbobject_getArrays)
 - [dbobject_getConnection](#dbobject_getConnection)
->
 - [dbobject_getQueryTemplate](#dbobject_getQueryTemplate)
+>
 - [dbobject_initialize](#dbobject_initialize)
 - [dbobject_reloadSchema](#dbobject_reloadSchema)
 - [dbobject_save](#dbobject_save)
 - [dbobject_set](#dbobject_set)
->
 - [dbschema_get](#dbschema_get)
+>
 - [dbschema_migrateToVersion](#dbschema_migrateToVersion)
 - [dbschema_processMigrationArray](#dbschema_processMigrationArray)
 - [dbschema_processMigrationFile](#dbschema_processMigrationFile)
 - [dbschema_reset](#dbschema_reset)
->
 - [dbschema_tableExists](#dbschema_tableExists)
+>
 - [dbschema_tableGet](#dbschema_tableGet)
+- [dbsynch_databaseWithSchema](#dbsynch_databaseWithSchema)
 - [sqlquery_addCondition](#sqlquery_addCondition)
 - [sqlquery_addScope](#sqlquery_addScope)
 - [sqlquery_close](#sqlquery_close)
@@ -98,38 +98,40 @@
 - [sqlrecord_set](#sqlrecord_set)
 - [sqlrecord_unlink](#sqlrecord_unlink)
 - [sqlrecord_update](#sqlrecord_update)
-- [sqlyoga_addToArray](#sqlyoga_addToArray)
+- [sqlyoga__errorTypeFromError](#sqlyoga__errorTypeFromError)
 >
+- [sqlyoga__throwError](#sqlyoga__throwError)
+- [sqlyoga_addToArray](#sqlyoga_addToArray)
 - [sqlyoga_array](#sqlyoga_array)
 - [sqlyoga_arrayPush](#sqlyoga_arrayPush)
 - [sqlyoga_escapeString](#sqlyoga_escapeString)
+>
 - [sqlyoga_getDatabases](#sqlyoga_getDatabases)
 - [sqlyoga_getDefaultDatabase](#sqlyoga_getDefaultDatabase)
->
 - [sqlyoga_lastInsertIDQuery](#sqlyoga_lastInsertIDQuery)
 - [sqlyoga_setDefaultDatabase](#sqlyoga_setDefaultDatabase)
 - [sqlyoga_splitUserSearchString](#sqlyoga_splitUserSearchString)
+>
 - [sqlyoga_version](#sqlyoga_version)
 - [tableobj_createObject](#tableobj_createObject)
->
 - [tableobj_deleteObject](#tableobj_deleteObject)
 - [tableobj_get](#tableobj_get)
 - [tableobj_getScope](#tableobj_getScope)
+>
 - [tableobj_set](#tableobj_set)
 - [tableobjects_get](#tableobjects_get)
->
 - [tableobjects_getRelationship](#tableobjects_getRelationship)
 - [tableobjects_getTable](#tableobjects_getTable)
 - [tableobjects_tableExists](#tableobjects_tableExists)
+>
 - [tblrelation_createObject](#tblrelation_createObject)
 - [tblrelation_deleteObject](#tblrelation_deleteObject)
->
 - [tblrelation_get](#tblrelation_get)
 - [tblrelation_set](#tblrelation_set)
 - [tblscope_createObject](#tblscope_createObject)
+>
 - [tblscope_deleteObject](#tblscope_deleteObject)
 - [tblscope_get](#tblscope_get)
->
 - [tblscope_set](#tblscope_set)
 
 <br>
@@ -142,7 +144,7 @@
 
 **Summary**: Begins a transaction in the database connection.
 
-**Returns**: Error message
+**Returns**: empty
 
 **Parameters**:
 
@@ -157,12 +159,16 @@
 After calling this command no changes you make to the database will be saved until you call `dbconn_commitTransaction`. You can
 cancel any changes you made to the database by calling `dbconn_rollbackTransaction` rather than `dbconn_commitTransaction`.
 
+Since SQL Yoga will throw errors that occur you need to take that into consideration when
+implementing error handling while a transaction is open.
+
 **Examples**:
 ```
 ## Start a transaction in the database.
 dbconn_beginTransaction
 
-# Modify database, checking for errors along the way.
+# Perform multiple calls that modify the database.
+...
 
 ## If nothing went wrong then commit the changes you made.
 if tError is empty then
@@ -183,7 +189,7 @@ end if
 
 **Summary**: Closes a cursor associated with a connection.
 
-**Returns**: Error message
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`.
 
 **Parameters**:
 
@@ -203,7 +209,7 @@ end if
 
 **Summary**: Commits a transaction in the database connection.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -223,7 +229,7 @@ end if
 
 **Summary**: Connects to a database using the Connection Objects connection settings.
 
-**Returns**: Returns empty. Connection id in `it`. Any errors will be thrown: `sqlyoga_connection_err,ERROR`
+**Returns**: <br>**it**: Connection id<br>**the result**: Empty. Any errors will be thrown: `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -247,7 +253,7 @@ if you need to connect before using a SQL Yoga API call that automatically conne
 
 **Summary**: Creates a Database Connection for a Database.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -303,7 +309,7 @@ one of your other connections as the default connection if one exists.
 
 **Summary**: Disconnects from a database connection.
 
-**Returns**: Error message
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -340,7 +346,7 @@ one of your other connections as the default connection if one exists.
 
 **Summary**: Executes a SQL query against a database connection. Only execute queries that do not return record sets.
 
-**Returns**: <br>**it**: The affected rows<br>**the result**: Error message
+**Returns**: <br>**it**: The affected rows<br>**the result**: empty
 
 **Parameters**:
 
@@ -360,7 +366,7 @@ one of your other connections as the default connection if one exists.
 
 **Summary**: Executes a SQL query using pValuesA as the binding array.
 
-**Returns**: Returns empty. Affected rows in `it`. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+**Returns**: <br>**it**: Number of affected rows.<br>**the result**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -502,7 +508,7 @@ See dbconn_setVendor for list of properties.
 
 **Summary**: Returns the last inserted record id for a database.
 
-**Returns**: integer
+**Returns**: <br>**it**: Last inserted id<br>**the result**: Empty
 
 **Parameters**:
 
@@ -521,7 +527,7 @@ See dbconn_setVendor for list of properties.
 
 **Summary**: Executes a query and opens a database cursor that you can use to interact with the database.
 
-**Returns**: Returns empty. Cursor id in `it`. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+**Returns**: <br>**it**: Cursor id<br>**the result**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -549,7 +555,7 @@ when the driver returns an error with 'the database file is locked' or 'some kin
 
 **Summary**: Executes a SQL query against a database connection and returns the results in a numerically indexed array.
 
-**Returns**: Error message
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -581,13 +587,13 @@ theDataA[2]["email"]
 
 ## <a name="dbconn_retrieveQueryAsData"></a>dbconn_retrieveQueryAsData
 
-**Type**: command
+**Type**: function
 
-**Syntax**: `dbconn_retrieveQueryAsData <pSQL>,<pBindingsA>,<xOutData>,<pColDel>,<pRowDel>,<pConnName>,<pDBKey>`
+**Syntax**: `dbconn_retrieveQueryAsData(<pSQL>,<pBindingsA>,<pColDel>,<pRowDel>,<pConnName>,<pDBKey>)`
 
 **Summary**: Executes a SQL query against a database connection and returns the result as data from the selected columns (no cursor).
 
-**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR`
+**Returns**: Text data. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -610,7 +616,7 @@ theDataA[2]["email"]
 
 **Summary**: Rolls back a transaction in the database connection.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -735,18 +741,6 @@ dbconn_set "database name", "my database.vdb"
 
 <br>
 
-## <a name="dbobject_createConnectionArray"></a>dbobject_createConnectionArray
-
-**Type**: function
-
-**Syntax**: `dbobject_createConnectionArray(<pConnection>,<pDBKey>)`
-
-**Summary**: Converts a db cursor to a hierarchal array of Record objects based on relationships between tables.
-
-**Returns**: Error
-
-<br>
-
 ## <a name="dbobject_createFromArray"></a>dbobject_createFromArray
 
 **Type**: command
@@ -755,7 +749,7 @@ dbconn_set "database name", "my database.vdb"
 
 **Summary**: Creates a Database Object from database object array that you retrieved using `dbobject_getArray()`.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -801,7 +795,7 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 **Summary**: Creates a Database Object from an object that you have previously stored a Database Object in using dbobject_save.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -824,7 +818,7 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 **Summary**: Creates a new Database Object.
 
-**Returns**: Error messsage
+**Returns**: Empty
 
 **Parameters**:
 
@@ -1015,7 +1009,7 @@ Calling this command will create a new Database Object.
 
 **Summary**: Initializes a database object using a configuration array.
 
-**Returns**: Error message
+**Returns**: empty
 
 **Parameters**:
 
@@ -1086,7 +1080,7 @@ schema:
 
 **Summary**: Imports the database schema into the Database object using the default connection for the Database object.
 
-**Returns**: Error message
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -1135,7 +1129,7 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 **Summary**: Sets a Database Object property.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -1189,7 +1183,7 @@ If you are using SQL Yoga with Levure you will not use this command. Levure uses
 
 **Summary**: Updates the physical database schema to the schema version specified.
 
-**Returns**: Error messages
+**Returns**: Empty
 
 **Parameters**:
 
@@ -1298,6 +1292,29 @@ schema in order to have SQL Yoga regenerate it the next time a connection is mad
 
 <br>
 
+## <a name="dbsynch_databaseWithSchema"></a>dbsynch_databaseWithSchema
+
+**Type**: command
+
+**Syntax**: `dbsynch_databaseWithSchema <pConnectionA>,<pDBKey>`
+
+**Summary**: Makes any changes necessary to database to put it in synch with the current schema.
+
+**Returns**: empty
+
+**Parameters**:
+
+| Name | Description |
+|:---- |:----------- |
+| `pConnectionA` |   |
+| `pDBKey` |   |
+
+**Description**:
+
+
+
+<br>
+
 ## <a name="sqlquery_addCondition"></a>sqlquery_addCondition
 
 **Type**: command
@@ -1368,7 +1385,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Summary**: Closes an open database cursor associated with a SQL Query Object.
 
-**Returns**: Error message
+**Returns**: Empty
 
 <br>
 
@@ -1380,7 +1397,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Summary**: Converts a SQL Object's open database cursor into an array.
 
-**Returns**: Error message.
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -1398,7 +1415,7 @@ sqlquery_retrieveAsArray theQueryA, theDataA
 
 **Summary**: Converts a SQL Object's open database cursor into records.
 
-**Returns**: Error message.
+**Returns**: Empty.
 
 **Description**:
 
@@ -1431,7 +1448,7 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 **Summary**: Creates a record in a table.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error string
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: empty
 
 **Parameters**:
 
@@ -1449,7 +1466,6 @@ This command will perform a `CREATE` based on the parameters you pass in.
 ## Create lesson
 put 0 into theValuesA["draft"]
 sqlquery_create "lessons", theValuesA
-put the result into theError
 ```
 
 <br>
@@ -1481,13 +1497,13 @@ the SQL Query Object API to get and set properties.
 
 ## <a name="sqlquery_currentRowToArray"></a>sqlquery_currentRowToArray
 
-**Type**: command
+**Type**: function
 
-**Syntax**: `sqlquery_currentRowToArray <pQueryA>,<xOutArrayA>`
+**Syntax**: `sqlquery_currentRowToArray(<pQueryA>)`
 
 **Summary**: Converts the current row of the SQL Query Object cursor to an array.
 
-**Returns**: empty
+**Returns**: Array of the row's column values
 
 **Parameters**:
 
@@ -1505,7 +1521,7 @@ the SQL Query Object API to get and set properties.
 
 **Summary**: Executes a `DELETE` query using the `where clause` of the SQL Query Object.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Empty
 
 **Parameters**:
 
@@ -1665,7 +1681,7 @@ the SQL Query Object API to get and set properties.
 
 **Summary**: Opens a database cursor for a SQL Query object.
 
-**Returns**: <br>**it**: Cursor id<br>**the result**: Error string
+**Returns**: <br>**it**: Cursor id<br>**the result**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Description**:
 
@@ -1682,7 +1698,7 @@ a SQL Query Object. After opening a cursor you can interact with the cursor usin
 
 **Summary**: Executes a SQL Query Object query and returns the result as an array.
 
-**Returns**: Error message
+**Returns**: Empty. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -1711,13 +1727,13 @@ theDataA[2]["email"]
 
 ## <a name="sqlquery_retrieveAsData"></a>sqlquery_retrieveAsData
 
-**Type**: command
+**Type**: function
 
-**Syntax**: `sqlquery_retrieveAsData <pQueryA>,<xOutData>`
+**Syntax**: `sqlquery_retrieveAsData(<pQueryA>)`
 
-**Summary**: Executes a SQL Query Object query and returns the result as data from the selected columns (no cursor).
+**Summary**: Executes a SQL Query Object query and returns the result as text data from the selected columns (no cursor).
 
-**Returns**: Error message
+**Returns**: Text data. Any errors will be thrown: `sqlyoga_executesql_err,ERROR` or `sqlyoga_connection_err,ERROR`.
 
 **Parameters**:
 
@@ -1727,7 +1743,7 @@ theDataA[2]["email"]
 
 **Description**:
 
-The 'column delimter' and 'row delimiter' properties of the SQL Query Object will be used to delimit columns and rows.
+The 'column delimiter' and 'row delimiter' properties of the SQL Query Object will be used to delimit columns and rows.
 
 <br>
 
@@ -1739,7 +1755,7 @@ The 'column delimter' and 'row delimiter' properties of the SQL Query Object wil
 
 **Summary**: Executes a SQL Query Object query and returns the result as a Records array.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -1822,7 +1838,7 @@ theRecordsA[1]["steps"][2]["title"] = "Another step title"
 
 **Summary**: Converts a search string into the condition property of a SQL Query Object.
 
-**Returns**: Error message.
+**Returns**: Empty.
 
 **Parameters**:
 
@@ -1893,12 +1909,13 @@ You can see that the WHERE clause searches the name field of the food table for 
 
 **Summary**: Updates a record in a table.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error string\
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: enpty.
 
 **Parameters**:
 
 | Name | Description |
 |:---- |:----------- |
+| `pTable` |  The name of the table to update. If you need to pass in a Database or Connection object that isn't the default then pass in SQL Query object. |
 | `pConditions` |  The search conditions. This can be an array of search parameters, a primary key value or an exact string to assign to the `WHERE` clause. You can pass in an empty value for `pConditions` if there is no primary key for the table. |
 | `pParamsA` |  An array of key value pairs used to perform the update. |
 
@@ -1911,17 +1928,14 @@ This command will perform an UPDATE based on the parameters you pass in.
 ## Update lesson with id of 2
 put 0 into theValuesA["draft"]
 sqlquery_update "lessons", 2, theValuesA
-put the result into theError
 
 ## Update lesson with id of 2
 sqlquery_update "lessons", "id = 2", theValuesA
-put the result into theError
 
 ## Update lessons with an id of 12 and 15
 put "id is in :1" into theConditionsA["conditions"]
 put "12,15" into theConditionsA["condition bindings"][1]
 sqlquery_update "lessons", theConditionsA, theValuesA
-put the result into theError
 ```
 
 <br>
@@ -1934,7 +1948,7 @@ put the result into theError
 
 **Summary**: Creates a SQL Query Template.
 
-**Returns**: <br>**it**: SQL Query Template reference array<br>**the result**: Error message
+**Returns**: <br>**it**: SQL Query Template reference array<br>**the result**: empty
 
 **Parameters**:
 
@@ -2024,7 +2038,7 @@ A SQL Query Template allows you to preconfigure settings that can be used to cre
 
 | Name | Description |
 |:---- |:----------- |
-| `pProp` |  Property to get value for. |
+| `pProp` |  Property to set value for. |
 
 **Description**:
 
@@ -2078,7 +2092,7 @@ a particular column.
 
 **Summary**: Creates records in a database using a SQL Record object.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Empty
 
 **Parameters**:
 
@@ -2099,7 +2113,6 @@ put sqlrecord_createObject("lessons") into theRecordA
 sqlrecord_set theRecordA, "title", "A new title"
 sqlrecord_set theRecordA, "description", "It's a description."
 sqlrecord_create theRecordA
-put the result into theError
 
 ## theRecordA["id"] is now filled in with new id in database for this record
 ```
@@ -2140,7 +2153,7 @@ update values in this array as there are special keys in the array that get upda
 
 **Summary**: Deletes records in a database using the Record array(s) passed in.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: empty
 
 **Description**:
 
@@ -2158,7 +2171,6 @@ Other keys will have been removed since the data no longer exists in the databas
 sqlrecord_find "lessons", 12, theRecordA
 
 sqlrecord_delete theRecordA
-put the result into theError
 ```
 
 <br>
@@ -2171,7 +2183,7 @@ put the result into theError
 
 **Summary**: Finds records in the database and returns as SQL Record objects.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -2192,14 +2204,12 @@ put the result into theError
 ```
 ## Find lesson with id of 2 and store it in theRecordA
 sqlrecord_find "lessons", 2, theRecordA
-put the result into theError
 -- theRecordA contains a single SQL Record object
 ```
 
 ```
 ## Find record using primary key composed of two fields (id_1 and id_2)
 sqlrecord_find "object", "id_1:53,id_2:25", theRecordA
-put the result into theError
 -- theRecordA contains a single SQL Record object
 ```
 
@@ -2210,7 +2220,6 @@ put "id is in :1" into theParamsA["conditions"]
 put "12,15" into theParamsA["condition bindings"][1]
 put "id ASC" into theParamsA["order by"]
 sqlrecord_find "lessons", theParamsA, theRecordsA
-put the result into theError
 -- theRecordsA contains an array of SQL Records objects (numerically indexed)
 ```
 
@@ -2265,7 +2274,7 @@ end lessons_getShortDescription
 
 **Summary**: Retrieves records from a table related to the Record object's table.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -2290,7 +2299,7 @@ to retrieve related records for many records at once.
 
 **Summary**: Links two records represented by xRecord1A and xRecord2A together in the database.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Description**:
 
@@ -2319,7 +2328,7 @@ sqlrecord_link theLessonA, theStepA
 
 **Summary**: Sets a property of a SQL Record object.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Parameters**:
 
@@ -2364,7 +2373,7 @@ end lessons_setSearchTerms
 
 **Summary**: Unlinks the two records represented by xRecord1A and xRecord2A in the database.
 
-**Returns**: Error message
+**Returns**: Empty
 
 **Description**:
 
@@ -2393,7 +2402,7 @@ sqlrecord_unlink theLessonA, theStepA
 
 **Summary**: Updates records in a database using a SQL Record object.
 
-**Returns**: <br>**it**: Number of affected rows<br>**the result**: Error message
+**Returns**: <br>**it**: Number of affected rows<br>**the result**: Empty
 
 **Parameters**:
 
@@ -2415,6 +2424,35 @@ sqlrecord_find "lessons", theID, theRecordA
 sqlrecord_set theRecordA, "title", "A new title"
 sqlrecord_update theRecordA
 ```
+
+<br>
+
+## <a name="sqlyoga__errorTypeFromError"></a>sqlyoga__errorTypeFromError
+
+**Type**: command
+
+**Syntax**: `sqlyoga__errorTypeFromError <pConnectionA>,<pError>`
+
+**Summary**: Determines whether an or is a connection or SQL related error and returns the appropriate error type.
+
+**Returns**: kErrorSQLConnection or kErrorSQLExecution
+
+**Description**:
+
+When executing a query the error message may be related to a connection error
+rather than a query error. We want to throw the proper error type.
+
+<br>
+
+## <a name="sqlyoga__throwError"></a>sqlyoga__throwError
+
+**Type**: command
+
+**Syntax**: `sqlyoga__throwError <pErrNum>,<pMsg>`
+
+**Summary**: Converts a db cursor to a hierarchal array of Record objects based on relationships between tables.
+
+**Returns**: Empty
 
 <br>
 
@@ -2652,7 +2690,7 @@ Returns a string in a format similar to "1.0.0 build 1".
 
 **Summary**: Creates a Table Object.
 
-**Returns**: <br>**it**: Table Object reference array<br>**the result**: Error message
+**Returns**: <br>**it**: Table Object reference array<br>**the result**: Empty
 
 **Parameters**:
 
@@ -2697,7 +2735,7 @@ the `attributes` table and to add `type="region"` to the WHERE condition.
 
 **Summary**: Deletes a Table Object.
 
-**Returns**: Error message
+**Returns**: Empty.
 
 **Parameters**:
 
@@ -3026,7 +3064,7 @@ Create a Scope Object to help you generate searches dynamically.
 
 **Summary**: Deletes a Scope Object from a Table Object.
 
-**Returns**: Error message.
+**Returns**: Empty.
 
 **Parameters**:
 

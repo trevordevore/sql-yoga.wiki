@@ -1499,7 +1499,7 @@ the SQL Query Object API to get and set properties.
 
 **Type**: function
 
-**Syntax**: `sqlquery_currentRowToArray(<pQueryA>)`
+**Syntax**: `sqlquery_currentRowToArray(<pQueryA>,<pFields>)`
 
 **Summary**: Converts the current row of the SQL Query Object cursor to an array.
 
@@ -1510,6 +1510,7 @@ the SQL Query Object API to get and set properties.
 | Name | Description |
 |:---- |:----------- |
 | `pQueryA` |  A SQL Query Object array. |
+| `pFields` |  By default all fields in the row will be returned. Pass in a comma-delimited list of field names to restrict the fields that are returned. |
 
 <br>
 

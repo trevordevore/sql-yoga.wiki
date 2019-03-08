@@ -77,7 +77,7 @@ Importing: When using [`sqlquery_delete`](SQL-Yoga-API#sqlquery_delete) none of 
 The first step is to create a SQL Query object that can be passed to [`sqlquery_delete`](SQL-Yoga-API#sqlquery_delete).
 
 ```
-sqlquery_createObject("lessons") into tQueryA
+put sqlquery_createObject("lessons") into tQueryA
 ```
 
 ### Define Conditions

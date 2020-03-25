@@ -669,8 +669,8 @@ dbconn_set "database name", "sql_yoga_test"
 ```
 ## ODBC Example
 -- Note: When calling dbconn_createObject you pass in 3 parameters
---                The 2nd is "odbc" and the 3rd is the type of database you are
---                connection too
+--       The 2nd is "odbc" and the 3rd is the type of database you are
+--       connecting to.
 -- dbconn_createObject "development", "odbc", "sql server"
 dbconn_set "dsn", "sqlserver_odbc"
 dbconn_set "username", "odbc_user"
@@ -2430,9 +2430,9 @@ sqlrecord_update theRecordA
 
 ## <a name="sqlyoga__errorTypeFromError"></a>sqlyoga__errorTypeFromError
 
-**Type**: command
+**Type**: function
 
-**Syntax**: `sqlyoga__errorTypeFromError <pConnectionA>,<pError>`
+**Syntax**: `sqlyoga__errorTypeFromError(<pConnectionA>,<pError>)`
 
 **Summary**: Determines whether an or is a connection or SQL related error and returns the appropriate error type.
 
